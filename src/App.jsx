@@ -213,6 +213,26 @@ const formatDate = (timestamp) => {
   });
 };
 
+const renderQuestionContent = (text) => {
+  if (!text) {
+    return null;
+  }
+  const [body, note] = String(text).split(/\n---\n/);
+  const [main, ...rest] = body.split(/\n\s*\n/);
+  const block = rest.join("\n\n");
+  return (
+    <>
+      <p className="question-main">{main}</p>
+      {block && (
+        <pre className="question-block">
+          <code>{block}</code>
+        </pre>
+      )}
+      {note && <p className="question-note">{note}</p>}
+    </>
+  );
+};
+
 const getCourseId = () => (window.location.hash === "#nosql" ? "nosql" : "os");
 
 function App() {
@@ -758,7 +778,9 @@ function CourseQuiz({ course }) {
                   className={`review-item ${item.isCorrect ? "review-correct" : "review-wrong"}`}
                 >
                   <p className="review-index">Câu {index + 1}</p>
-                  <p className="review-question">{item.question}</p>
+                  <div className="review-question">
+                    {renderQuestionContent(item.question)}
+                  </div>
                   <p
                     className={`review-answer ${item.isCorrect ? "correct" : "wrong"}`}
                   >
@@ -828,7 +850,9 @@ function CourseQuiz({ course }) {
                     {currentQuestion.chapter} / {currentQuestion.topic}
                   </span>
                 </div>
-                <h3>{currentQuestion.question}</h3>
+                <div className="question-text">
+                  {renderQuestionContent(currentQuestion.question)}
+                </div>
                 <div className="options">
                   {currentQuestion.options.map((option) => {
                     const selectedAnswer = answers[currentIndex];
@@ -988,7 +1012,9 @@ function CourseQuiz({ course }) {
                       className={`review-item ${isCorrect ? "review-correct" : "review-wrong"}`}
                     >
                       <p className="review-index">Câu {index + 1}</p>
-                      <p className="review-question">{item.question}</p>
+                      <div className="review-question">
+                        {renderQuestionContent(item.question)}
+                      </div>
                       <p
                         className={`review-answer ${isCorrect ? "correct" : "wrong"}`}
                       >
