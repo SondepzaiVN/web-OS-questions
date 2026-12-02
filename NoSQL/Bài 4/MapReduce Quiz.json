@@ -1,0 +1,551 @@
+[
+  {
+    "id": 1,
+    "question": "What is MapReduce?",
+    "options": {
+      "a": "A distributed data processing framework",
+      "b": "A single computer data processing framework",
+      "c": "A database management system",
+      "d": "A network routing algorithm"
+    },
+    "answer": "a",
+    "explanation": "MapReduce is a distributed data processing framework that allows developers to process large amounts of data in parallel across a cluster of commodity hardware."
+  },
+  {
+    "id": 2,
+    "question": "Which of the following is true about MapReduce?",
+    "options": {
+      "a": "It is a batch processing system.",
+      "b": "It is a real-time processing system.",
+      "c": "It can only process structured data.",
+      "d": "It can only process data stored in a Hadoop Distributed File System (HDFS)."
+    },
+    "answer": "a",
+    "explanation": "MapReduce is a batch processing system that processes data in large batches, rather than in real-time."
+  },
+  {
+    "id": 3,
+    "question": "Which of the following is true about MapReduce jobs?",
+    "options": {
+      "a": "They consist of only one map task and one reduce task.",
+      "b": "They can have multiple map tasks and reduce tasks.",
+      "c": "They can only have one reduce task.",
+      "d": "They can only have one map task."
+    },
+    "answer": "b",
+    "explanation": "MapReduce jobs can have multiple map tasks and reduce tasks, allowing them to process large amounts of data in parallel."
+  },
+  {
+    "id": 4,
+    "question": "What is the purpose of the map function in MapReduce?",
+    "options": {
+      "a": "To convert input data into key-value pairs",
+      "b": "To sort the input data",
+      "c": "To combine the input data",
+      "d": "To summarize the input data"
+    },
+    "answer": "a",
+    "explanation": "A mapper processes input key/value records and emits intermediate key/value records. Hadoop’s InputFormat and RecordReader define the input records supplied to the mapper."
+  },
+  {
+    "id": 5,
+    "question": "What is the purpose of the reduce function in MapReduce?",
+    "options": {
+      "a": "To sort the input data",
+      "b": "To combine the input data",
+      "c": "To summarize the input data",
+      "d": "To convert input data into key-value pairs"
+    },
+    "answer": "c",
+    "explanation": "The reduce function in MapReduce is used to summarize the input data, by performing operations such as counting, summing, or averaging."
+  },
+  {
+    "id": 6,
+    "question": "Which of the following is true about the shuffle phase in MapReduce?",
+    "options": {
+      "a": "It sorts the output of the map phase.",
+      "b": "It sorts the output of the reduce phase.",
+      "c": "It combines the output of the map phase.",
+      "d": "It combines the output of the reduce phase."
+    },
+    "answer": "a",
+    "explanation": "A is the intended choice. In Hadoop, shuffle transfers intermediate map outputs, while sort groups them by key. Shuffle and sort overlap."
+  },
+  {
+    "id": 7,
+    "question": "Which of the following is true about the combiner function in MapReduce?",
+    "options": {
+      "a": "It is the same as the reduce function.",
+      "b": "It is run after the reduce function.",
+      "c": "It is run after the map function.",
+      "d": "It is run before the reduce function."
+    },
+    "answer": "d",
+    "explanation": "The PDF marks D. Both C and D describe the optional combiner: it can aggregate mapper output after mapping and before reduction.",
+    "additionalAnswers": [
+      "c"
+    ]
+  },
+  {
+    "id": 8,
+    "question": "Which of the following is true about the partitioner function in MapReduce?",
+    "options": {
+      "a": "It is used to sort the output of the map phase.",
+      "b": "It is used to group the output of the map phase by key.",
+      "c": "It is used to divide the output of the map phase into partitions.",
+      "d": "It is used to combine the output of the map phase."
+    },
+    "answer": "c",
+    "explanation": "The partitioner function in MapReduce is used to divide the output of the map phase into partitions based on the key, which allows the reduce phase to process the data in parallel."
+  },
+  {
+    "id": 9,
+    "question": "Which of the following is a disadvantage of using MapReduce?",
+    "options": {
+      "a": "It can only process small amounts of data.",
+      "b": "It requires specialized hardware.",
+      "c": "It has a high latency.",
+      "d": "It is difficult to use."
+    },
+    "answer": "c",
+    "explanation": "MapReduce has a high latency, meaning that it can take a long time to process large amounts of data."
+  },
+  {
+    "id": 10,
+    "question": "Which of the following is an advantage of using MapReduce?",
+    "options": {
+      "a": "It requires specialized hardware.",
+      "b": "It can only process small amounts of data.",
+      "c": "It can process data in parallel.",
+      "d": "It is difficult to use."
+    },
+    "answer": "c",
+    "explanation": "MapReduce can process data in parallel, allowing it to process large amounts of data quickly and efficiently."
+  },
+  {
+    "id": 11,
+    "question": "Which of the following is true about Hadoop?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a real-time processing system.",
+      "c": "It can only process structured data.",
+      "d": "It is a database management system."
+    },
+    "answer": "a",
+    "explanation": "Apache Hadoop provides distributed storage and processing. MapReduce is one of its core modules, alongside Hadoop Common, HDFS, and YARN."
+  },
+  {
+    "id": 12,
+    "question": "Which of the following is a component of Hadoop?",
+    "options": {
+      "a": "MapReduce",
+      "b": "HBase",
+      "c": "Hive",
+      "d": "All of the above"
+    },
+    "answer": "d",
+    "explanation": "The PDF marks D, treating HBase and Hive as part of the Hadoop ecosystem. A is also valid because MapReduce is the only core Hadoop module listed.",
+    "additionalAnswers": [
+      "a"
+    ]
+  },
+  {
+    "id": 13,
+    "question": "Which of the following is a key feature of Hadoop?",
+    "options": {
+      "a": "High latency",
+      "b": "Real-time processing",
+      "c": "Fault tolerance",
+      "d": "Limited scalability"
+    },
+    "answer": "c",
+    "explanation": "Hadoop is designed to be fault-tolerant, meaning that it can continue to operate even if one or more nodes in the cluster fail."
+  },
+  {
+    "id": 14,
+    "question": "Which of the following is true about HDFS?",
+    "options": {
+      "a": "It is a database management system.",
+      "b": "It can only store structured data.",
+      "c": "It is a distributed file system.",
+      "d": "It is a real-time processing system."
+    },
+    "answer": "c",
+    "explanation": "HDFS is a distributed file system that is used to store large amounts of data across a cluster of commodity hardware."
+  },
+  {
+    "id": 15,
+    "question": "Which of the following is a key feature of HDFS?",
+    "options": {
+      "a": "High latency",
+      "b": "Real-time processing",
+      "c": "Fault tolerance",
+      "d": "Limited scalability"
+    },
+    "answer": "c",
+    "explanation": "HDFS is designed to be fault-tolerant, meaning that it can continue to operate even if one or more nodes in the cluster fail."
+  },
+  {
+    "id": 16,
+    "question": "Which of the following is true about HBase?",
+    "options": {
+      "a": "It is a distributed file system.",
+      "b": "It is a database management system.",
+      "c": "It is a real-time processing system.",
+      "d": "It can only store structured data."
+    },
+    "answer": "b",
+    "explanation": "HBase is a distributed, column-oriented database management system that is built on top of Hadoop."
+  },
+  {
+    "id": 17,
+    "question": "Which of the following is true about Hive?",
+    "options": {
+      "a": "It is a distributed file system.",
+      "b": "It is a database management system.",
+      "c": "It is a real-time processing system.",
+      "d": "It is a data warehouse system."
+    },
+    "answer": "d",
+    "explanation": "Hive is a data warehouse system that is built on top of Hadoop, and is used to query and analyze large datasets stored in HDFS."
+  },
+  {
+    "id": 18,
+    "question": "Which of the following is true about Pig?",
+    "options": {
+      "a": "It is a distributed file system.",
+      "b": "It is a database management system.",
+      "c": "It is a programming language for processing data.",
+      "d": "It is a real-time processing system."
+    },
+    "answer": "c",
+    "explanation": "C is the intended choice. Apache Pig provides a platform for large-scale data analysis. Its language for writing data flows is Pig Latin."
+  },
+  {
+    "id": 19,
+    "question": "Which of the following is true about YARN?",
+    "options": {
+      "a": "It is a distributed file system.",
+      "b": "It is a database management system.",
+      "c": "It is a real-time processing system.",
+      "d": "It is a resource management system."
+    },
+    "answer": "d",
+    "explanation": "YARN (Yet Another Resource Negotiator) is a resource management system that is used in Hadoop to manage the resources of the cluster and allocate them to running applications."
+  },
+  {
+    "id": 20,
+    "question": "Which of the following is true about Spark?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is built on top of Hadoop.",
+      "c": "It can only process structured data.",
+      "d": "It is a real-time processing system."
+    },
+    "answer": "a",
+    "explanation": "Spark is a distributed data processing engine. It can use Hadoop components such as HDFS or run independently in standalone mode."
+  },
+  {
+    "id": 21,
+    "question": "Which of the following is a key feature of Spark?",
+    "options": {
+      "a": "Real-time processing",
+      "b": "Fault tolerance",
+      "c": "High latency",
+      "d": "Limited scalability"
+    },
+    "answer": "a",
+    "explanation": "The PDF marks A. Spark supports low-latency stream processing, and fault tolerance is also a key feature. Spark can recover lost RDD partitions from their lineage.",
+    "additionalAnswers": [
+      "b"
+    ]
+  },
+  {
+    "id": 22,
+    "question": "Which of the following is true about RDDs in Spark?",
+    "options": {
+      "a": "They are immutable.",
+      "b": "They can only be processed using SQL queries.",
+      "c": "They are stored in a distributed file system.",
+      "d": "They are processed using MapReduce."
+    },
+    "answer": "a",
+    "explanation": "RDDs (Resilient Distributed Datasets) in Spark are immutable, meaning that once they are created, they cannot be changed."
+  },
+  {
+    "id": 23,
+    "question": "Which of the following is true about Spark SQL?",
+    "options": {
+      "a": "It is a database management system.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a component of Spark that allows for SQL queries to be executed.",
+      "d": "It is used for real-time processing."
+    },
+    "answer": "c",
+    "explanation": "Spark SQL is a component of Spark that allows for SQL queries to be executed on Spark data."
+  },
+  {
+    "id": 24,
+    "question": "Which of the following is true about Spark Streaming?",
+    "options": {
+      "a": "It is a component of Spark that allows for batch processing of data.",
+      "b": "It is a real-time processing system.",
+      "c": "It is a distributed file system.",
+      "d": "It is a database management system."
+    },
+    "answer": "b",
+    "explanation": "Spark Streaming processes live data streams. The original DStream API divides the incoming stream into small batches for near-real-time processing."
+  },
+  {
+    "id": 25,
+    "question": "Which of the following is true about Mesos?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a resource management system.",
+      "c": "It is a programming language for processing data.",
+      "d": "It is a database management system."
+    },
+    "answer": "b",
+    "explanation": "Mesos is a resource management system that is used to manage the resources of a cluster and allocate them to running applications."
+  },
+  {
+    "id": 26,
+    "question": "What is the role of a Combiner function in Hadoop?",
+    "options": {
+      "a": "To combine multiple small files into a larger file.",
+      "b": "To combine the output of the Mapper function before it is sent to the Reducer function.",
+      "c": "To split a large file into smaller files.",
+      "d": "To compress the output of the Mapper function."
+    },
+    "answer": "b",
+    "explanation": "The Combiner function in Hadoop is used to combine the output of the Mapper function before it is sent to the Reducer function. This helps to reduce the amount of data that needs to be transferred over the network."
+  },
+  {
+    "id": 27,
+    "question": "What is the purpose of a Partitioner in Hadoop?",
+    "options": {
+      "a": "To partition the input data for the Mapper function.",
+      "b": "To partition the output data of the Mapper function before it is sent to the Reducer function.",
+      "c": "To partition the output data of the Reducer function before it is written to disk.",
+      "d": "To partition the input data for the Reducer function."
+    },
+    "answer": "b",
+    "explanation": "The Partitioner in Hadoop is used to partition the output data of the Mapper function before it is sent to the Reducer function. This helps to ensure that data with the same key is sent to the same Reducer."
+  },
+  {
+    "id": 28,
+    "question": "Which of the following is true about Hadoop Streaming?",
+    "options": {
+      "a": "It is a programming language for processing data.",
+      "b": "It is a component of Hadoop that allows for real-time processing.",
+      "c": "It is a tool that allows for non-Java applications to be run in Hadoop.",
+      "d": "It is a database management system."
+    },
+    "answer": "c",
+    "explanation": "Hadoop Streaming is a tool that allows for non-Java applications to be run in Hadoop by using standard input and output streams."
+  },
+  {
+    "id": 29,
+    "question": "Which of the following is true about Avro?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a file format used for storing data in Hadoop.",
+      "c": "It is a programming language for processing data.",
+      "d": "It is a real-time processing system."
+    },
+    "answer": "b",
+    "explanation": "Avro is a data serialization system that defines a schema and an object container file format used in the Hadoop ecosystem."
+  },
+  {
+    "id": 30,
+    "question": "Which of the following is true about Pig Latin?",
+    "options": {
+      "a": "It is a database management system.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a distributed data processing framework."
+    },
+    "answer": "b",
+    "explanation": "Pig Latin is a high-level programming language for processing data in Hadoop that is similar to SQL."
+  },
+  {
+    "id": 31,
+    "question": "Which of the following is true about Sqoop?",
+    "options": {
+      "a": "It is a tool for real-time processing.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a distributed data processing framework.",
+      "d": "It is a tool for importing and exporting data between Hadoop and relational databases."
+    },
+    "answer": "d",
+    "explanation": "Sqoop is a tool that is used to import and export data between Hadoop and relational databases."
+  },
+  {
+    "id": 32,
+    "question": "Which of the following is true about Flume?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a tool for collecting, aggregating, and moving large amounts of log data from multiple sources into Hadoop."
+    },
+    "answer": "d",
+    "explanation": "Flume is a tool that is used for collecting, aggregating, and moving large amounts of log data from multiple sources into Hadoop."
+  },
+  {
+    "id": 33,
+    "question": "Which of the following is true about Oozie?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a workflow scheduling system for managing Hadoop jobs."
+    },
+    "answer": "d",
+    "explanation": "Oozie is a workflow scheduling system that is used for managing Hadoop jobs. It allows users to define, schedule, and manage Hadoop jobs as a series of interconnected workflows."
+  },
+  {
+    "id": 34,
+    "question": "Which of the following is true about Mahout?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a machine learning library for Hadoop."
+    },
+    "answer": "d",
+    "explanation": "Mahout is a machine learning library for Hadoop that provides a set of algorithms for clustering, classification, and collaborative filtering."
+  },
+  {
+    "id": 35,
+    "question": "Which of the following is true about ZooKeeper?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a centralized service for maintaining configuration information, naming, and providing distributed synchronization."
+    },
+    "answer": "d",
+    "explanation": "ZooKeeper is a centralized service that provides a distributed coordination service for maintaining configuration information, naming, providing distributed synchronization, and group services for distributed applications."
+  },
+  {
+    "id": 36,
+    "question": "Which of the following is true about Cascading?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a data processing API for Hadoop that provides a higher-level abstraction than MapReduce."
+    },
+    "answer": "d",
+    "explanation": "Cascading is a data processing API for Hadoop that provides a higher-level abstraction than MapReduce. It allows developers to build complex data processing pipelines using a simple and intuitive API."
+  },
+  {
+    "id": 37,
+    "question": "Which of the following is true about HCatalog?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a table and storage management layer for Hadoop."
+    },
+    "answer": "d",
+    "explanation": "HCatalog exposes table definitions and storage metadata through the Hive metastore so tools such as Pig and MapReduce can work with the same tables."
+  },
+  {
+    "id": 38,
+    "question": "Which of the following is true about Hadoop Distributed File System (HDFS)?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a distributed file system that provides reliable and scalable data storage for Hadoop."
+    },
+    "answer": "d",
+    "explanation": "Hadoop Distributed File System (HDFS) is a distributed file system that provides reliable and scalable data storage for Hadoop."
+  },
+  {
+    "id": 39,
+    "question": "Which of the following is true about Tez?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a data processing framework that provides a higher-level abstraction than MapReduce."
+    },
+    "answer": "d",
+    "explanation": "Tez is a data processing framework that provides a higher-level abstraction than MapReduce and allows users to build complex data processing pipelines using a simple and intuitive API."
+  },
+  {
+    "id": 40,
+    "question": "Which of the following is true about Hadoop Common?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a set of common utilities and libraries used by all Hadoop components."
+    },
+    "answer": "d",
+    "explanation": "Hadoop Common is a set of common utilities and libraries used by all Hadoop components, such as HDFS, MapReduce, and YARN. It provides a set of low-level APIs and utilities for working with files, networking, and other system-level functions."
+  },
+  {
+    "id": 41,
+    "question": "Which of the following is true about Apache Spark?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a high-performance data processing engine for large-scale data processing."
+    },
+    "answer": "d",
+    "explanation": "Apache Spark is a high-performance data processing engine for large-scale data processing. It provides a unified API for processing data in batch, interactive, and streaming modes, and supports a variety of programming languages, including Java, Python, and Scala."
+  },
+  {
+    "id": 42,
+    "question": "Which of the following is true about Hadoop Pipes?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a C++ API for writing MapReduce programs."
+    },
+    "answer": "d",
+    "explanation": "Hadoop Pipes is a C++ API for writing MapReduce programs. It allows users to write MapReduce programs in C++ and provides a framework for passing data between the Map and Reduce functions."
+  },
+  {
+    "id": 43,
+    "question": "Which of the following is true about Hadoop’s Capacity Scheduler?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a resource scheduler for Hadoop that allocates resources based on pre-defined capacities."
+    },
+    "answer": "d",
+    "explanation": "Hadoop’s Capacity Scheduler is a resource scheduler for Hadoop that allocates resources based on pre-defined capacities. It allows users to allocate resources to different queues and specify the maximum capacity for each queue."
+  },
+  {
+    "id": 44,
+    "question": "Which of the following is true about Hadoop’s Distributed Cache?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is a mechanism for distributing files, archives, and other resources needed by MapReduce jobs to the task nodes."
+    },
+    "answer": "d",
+    "explanation": "Hadoop’s Distributed Cache is a mechanism for distributing files, archives, and other resources needed by MapReduce jobs to the task nodes. It allows users to specify files or archives that are needed by the MapReduce job and ensures that they are available on all task nodes before the job starts."
+  },
+  {
+    "id": 45,
+    "question": "Which of the following is true about Hadoop’s InputFormat?",
+    "options": {
+      "a": "It is a distributed data processing framework.",
+      "b": "It is a programming language for processing data.",
+      "c": "It is a tool for real-time processing.",
+      "d": "It is an interface that defines how input data is read and converted into key-value pairs for processing in a MapReduce job."
+    },
+    "answer": "d",
+    "explanation": "Hadoop’s InputFormat is an interface that defines how input data is read and converted into key-value pairs for processing in a MapReduce job. It provides a framework for reading data from different sources, such as HDFS, local file systems, and databases, and converting it into key-value pairs that can be processed by the MapReduce job."
+  }
+]

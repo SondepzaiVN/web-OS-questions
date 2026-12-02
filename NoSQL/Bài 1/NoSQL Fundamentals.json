@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "question": "What database should you choose for high-growth applications?",
+    "options": {
+      "a": "Relational database",
+      "b": "NoSQL database",
+      "c": "Hierarchical database",
+      "d": "Object database"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "NoSQL is the intended choice for applications that need flexible data models and horizontal scaling. The best database still depends on the workload."
+  },
+  {
+    "id": 2,
+    "question": "Which NoSQL database organizes data into tables with rows and columns?",
+    "options": {
+      "a": "Relational",
+      "b": "Tabular",
+      "c": "Document",
+      "d": "Key-Value",
+      "e": "Graph",
+      "f": "MS Excel"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "Tabular NoSQL databases, such as wide-column stores, organize data into rows and columns."
+  },
+  {
+    "id": 3,
+    "question": "Which NoSQL database is better suited for finding a shortest path between entities in a network?",
+    "options": {
+      "a": "Traversal database",
+      "b": "Document database",
+      "c": "Graph database",
+      "d": "Key-value database",
+      "e": "Tabular database"
+    },
+    "suggestedAnswer": true,
+    "answer": "c",
+    "explanation": "Graph databases model entities as nodes and their connections as edges, which can be traversed to find a shortest path."
+  },
+  {
+    "id": 4,
+    "question": "A key-value database …",
+    "options": {
+      "a": "support complex relations and JOINs",
+      "b": "is perfect for simple key-based data retrieval",
+      "c": "is perfect for doing complex analytics",
+      "d": "always stores valuable cryptographic keys"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "A key-value store retrieves a value directly from its key."
+  },
+  {
+    "id": 5,
+    "question": "Additional benefit of NoSQL databases?",
+    "options": {
+      "a": "Faster joins",
+      "b": "No need to design a database schema",
+      "c": "Simpler to operate",
+      "d": "Better performance and scalability"
+    },
+    "suggestedAnswer": true,
+    "answer": "d",
+    "explanation": "NoSQL designs can improve performance and scalability for suitable workloads."
+  },
+  {
+    "id": 6,
+    "question": "Which property of a distributed database is not mentioned in the CAP theorem?",
+    "options": {
+      "a": "Consistency",
+      "b": "Availability",
+      "c": "Partitioning",
+      "d": "Partition tolerance"
+    },
+    "suggestedAnswer": true,
+    "answer": "c",
+    "explanation": "CAP stands for consistency, availability, and partition tolerance."
+  },
+  {
+    "id": 7,
+    "question": "What is Astra DB?",
+    "options": {
+      "a": "It is a local in-memory version of Cassandra",
+      "b": "It is Cassandra as-service in the cloud",
+      "c": "It is an album by Radiohead",
+      "d": "It is a development tool"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "Astra DB is a managed cloud database built on Apache Cassandra."
+  },
+  {
+    "id": 8,
+    "question": "What format does Astra DB use to store and retrieve documents?",
+    "options": {
+      "a": "XML",
+      "b": "JSON",
+      "c": "HTML",
+      "d": "Binary",
+      "e": "Tabular"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "The Astra DB Data API represents documents as JSON."
+  }
+]

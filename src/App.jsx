@@ -1,9 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
+import discussionQuestions from "../NoSQL/Discussion.json";
 
-const questionModules = import.meta.glob("../Question/**/*.json", {
-  eager: true,
-});
+const courses = {
+  os: {
+    title: "Nguyên lý Hệ Điều Hành",
+    subtitle: "Cô Khang",
+    questionModules: import.meta.glob("../Question/*/*.json", { eager: true }),
+    historyKey: "quiz_history",
+    draftKey: "quiz_draft",
+    shuffleOptions: true,
+  },
+  nosql: {
+    title: "Cơ sở dữ liệu NoSQL",
+    questionModules: import.meta.glob("../NoSQL/*/*.json", { eager: true }),
+    historyKey: "quiz_history_nosql",
+    draftKey: "quiz_draft_nosql",
+    discussionQuestions,
+  },
+};
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
@@ -22,15 +37,20 @@ const formatTime = (seconds) => {
   return `${minutes}:${String(secs).padStart(2, "0")}`;
 };
 
-const buildTopics = () => {
+const isCorrectAnswer = (question, key) =>
+  key === question.answer || (question.additionalAnswers?.includes(key) ?? false);
+
+const formatCorrectAnswers = (question) =>
+  question.options
+    .filter((option) => isCorrectAnswer(question, option.key))
+    .map((option) => `${option.key.toUpperCase()}. ${option.text}`)
+    .join(" / ");
+
+const buildTopics = (questionModules) => {
   const entries = Object.entries(questionModules);
   return entries
     .map(([path, module]) => {
-      const relative = path.split("/Question/")[1];
-      if (!relative) {
-        return null;
-      }
-      const [chapter, filename] = relative.split("/");
+      const [chapter, filename] = path.split("/").slice(-2);
       if (!chapter || !filename) {
         return null;
       }
@@ -46,7 +66,7 @@ const buildTopics = () => {
     .filter(Boolean);
 };
 
-const buildQuestionSet = (topics, desiredCount) => {
+const buildQuestionSet = (topics, desiredCount, shuffleOptions) => {
   if (!topics.length || desiredCount <= 0) {
     return [];
   }
@@ -69,20 +89,18 @@ const buildQuestionSet = (topics, desiredCount) => {
   const picked = topics.flatMap((topic, index) => {
     const list = shuffle(topic.questions).slice(0, counts[index]);
     return list.map((item, itemIndex) => {
-      const originalOptions = ["a", "b", "c", "d"]
-        .filter((key) =>
-          Object.prototype.hasOwnProperty.call(item.options || {}, key),
-        )
-        .map((key) => ({
-          originalKey: key,
-          text: item.options[key],
-        }));
-      const shuffled = shuffle(originalOptions);
-      const labelOrder = ["a", "b", "c", "d"];
-      const options = shuffled.map((option, index) => ({
+      const labelOrder = Object.keys(item.options).sort();
+      const originalOptions = labelOrder.map((key) => ({
+        originalKey: key,
+        text: item.options[key],
+        image: item.optionImages?.[key],
+      }));
+      const orderedOptions = shuffleOptions
+        ? shuffle(originalOptions)
+        : originalOptions;
+      const options = orderedOptions.map((option, index) => ({
+        ...option,
         key: labelOrder[index],
-        text: option.text,
-        originalKey: option.originalKey,
       }));
       const mappedAnswer =
         options.find((option) => option.originalKey === item.answer)?.key ??
@@ -92,7 +110,12 @@ const buildQuestionSet = (topics, desiredCount) => {
         question: item.question,
         options,
         answer: mappedAnswer,
+        additionalAnswers: item.additionalAnswers &&
+          options
+            .filter((option) => item.additionalAnswers.includes(option.originalKey))
+            .map((option) => option.key),
         explanation: item.explanation,
+        suggestedAnswer: item.suggestedAnswer,
         chapter: topic.chapter,
         topic: topic.topic,
       };
@@ -102,35 +125,59 @@ const buildQuestionSet = (topics, desiredCount) => {
   return shuffle(picked);
 };
 
-// LocalStorage helpers
-const HISTORY_KEY = "quiz_history";
-const QUIZ_DRAFT_KEY = "quiz_draft";
+const refreshNoSqlDraft = (draft, topics) => {
+  if (
+    !draft ||
+    draft.timeUp ||
+    Object.keys(draft.answers ?? {}).length >= draft.quizQuestions.length
+  ) {
+    return draft;
+  }
 
-const loadHistory = () => {
+  const questionsById = new Map(
+    topics.flatMap((topic) =>
+      topic.questions.map((item) => [`${topic.id}-${item.id}`, item]),
+    ),
+  );
+  const quizQuestions = draft.quizQuestions.map((question) => {
+    const current = questionsById.get(question.id);
+    if (!current) return question;
+    return {
+      ...question,
+      question: current.question,
+      answer: current.answer,
+      additionalAnswers: current.additionalAnswers,
+      explanation: current.explanation,
+    };
+  });
+  return { ...draft, quizQuestions };
+};
+
+const loadHistory = (key) => {
   try {
-    const data = localStorage.getItem(HISTORY_KEY);
+    const data = localStorage.getItem(key);
     return data ? JSON.parse(data) : [];
   } catch {
     return [];
   }
 };
 
-const saveHistory = (history) => {
+const saveHistory = (key, history) => {
   try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    localStorage.setItem(key, JSON.stringify(history));
   } catch {
     console.warn("Không thể lưu lịch sử vào localStorage");
   }
 };
 
-const loadQuizDraft = () => {
+const loadQuizDraft = (key) => {
   try {
-    const raw = localStorage.getItem(QUIZ_DRAFT_KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) {
       return null;
     }
     const parsed = JSON.parse(raw);
-    if (!parsed || !Array.isArray(parsed.quizQuestions)) {
+    if (!Array.isArray(parsed?.quizQuestions) || !parsed.quizQuestions.length) {
       return null;
     }
     return parsed;
@@ -139,17 +186,17 @@ const loadQuizDraft = () => {
   }
 };
 
-const saveQuizDraft = (draft) => {
+const saveQuizDraft = (key, draft) => {
   try {
-    localStorage.setItem(QUIZ_DRAFT_KEY, JSON.stringify(draft));
+    localStorage.setItem(key, JSON.stringify(draft));
   } catch {
     console.warn("Không thể lưu tiến độ làm bài");
   }
 };
 
-const clearQuizDraft = () => {
+const clearQuizDraft = (key) => {
   try {
-    localStorage.removeItem(QUIZ_DRAFT_KEY);
+    localStorage.removeItem(key);
   } catch {
     console.warn("Không thể xóa tiến độ làm bài");
   }
@@ -166,22 +213,96 @@ const formatDate = (timestamp) => {
   });
 };
 
+const getCourseId = () => (window.location.hash === "#nosql" ? "nosql" : "os");
+
 function App() {
-  const topics = useMemo(() => buildTopics(), []);
-  const [selectedTopics, setSelectedTopics] = useState(() =>
-    topics.map((topic) => topic.id),
+  const [courseId, setCourseId] = useState(getCourseId);
+  const course = courses[courseId];
+
+  useEffect(() => {
+    const handleHashChange = () => setCourseId(getCourseId());
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  useEffect(() => {
+    document.title = `Trắc nghiệm ${course.title}`;
+  }, [course.title]);
+
+  return (
+    <div className="app">
+      <header className="hero">
+        <div className="hero-title">
+          <h1>
+            Trắc nghiệm <br />
+            {course.title}
+            {course.subtitle && (
+              <span className="title-sub">{course.subtitle}</span>
+            )}
+          </h1>
+        </div>
+        <div className="hero-meta">
+          <p className="author">Phát triển bởi Đặng Lam Sơn</p>
+        </div>
+      </header>
+      <nav className="course-nav" aria-label="Môn học">
+        {Object.entries(courses).map(([id, item]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            aria-current={id === courseId ? "page" : undefined}
+          >
+            {item.title}
+          </a>
+        ))}
+      </nav>
+      <CourseQuiz key={courseId} course={course} />
+    </div>
   );
-  const [questionCount, setQuestionCount] = useState(30);
-  const [phase, setPhase] = useState("setup"); // "setup", "quiz", "history", "history-detail"
-  const [quizQuestions, setQuizQuestions] = useState([]);
-  const [answers, setAnswers] = useState({});
-  const [remainingSeconds, setRemainingSeconds] = useState(0);
-  const [timeUp, setTimeUp] = useState(false);
-  const [showReview, setShowReview] = useState(false);
+}
+
+function CourseQuiz({ course }) {
+  const topics = useMemo(() => buildTopics(course.questionModules), [course]);
+  const [draft] = useState(() => {
+    const saved = loadQuizDraft(course.draftKey);
+    return course === courses.nosql ? refreshNoSqlDraft(saved, topics) : saved;
+  });
+  const [selectedTopics, setSelectedTopics] = useState(() =>
+    draft && Array.isArray(draft.selectedTopics) && draft.selectedTopics.length
+      ? draft.selectedTopics
+      : topics.map((topic) => topic.id),
+  );
+  const [questionCount, setQuestionCount] = useState(() =>
+    draft
+      ? clamp(
+          Number(draft.questionCount) || draft.quizQuestions.length,
+          1,
+          draft.quizQuestions.length,
+        )
+      : 30,
+  );
+  const [phase, setPhase] = useState(draft ? "quiz" : "setup");
+  const [quizQuestions, setQuizQuestions] = useState(draft?.quizQuestions ?? []);
+  const [answers, setAnswers] = useState(
+    draft?.answers && typeof draft.answers === "object" ? draft.answers : {},
+  );
+  const [remainingSeconds, setRemainingSeconds] = useState(() =>
+    Math.max(Number(draft?.remainingSeconds) || 0, 0),
+  );
+  const [timeUp, setTimeUp] = useState(Boolean(draft?.timeUp));
+  const [showReview, setShowReview] = useState(Boolean(draft?.showReview));
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [reviewFilter, setReviewFilter] = useState("all"); // "all", "correct", "wrong"
-  const [history, setHistory] = useState(() => loadHistory());
+  const [currentIndex, setCurrentIndex] = useState(() =>
+    draft
+      ? clamp(Number(draft.currentIndex) || 0, 0, draft.quizQuestions.length - 1)
+      : 0,
+  );
+  const [reviewFilter, setReviewFilter] = useState(() =>
+    ["correct", "wrong"].includes(draft?.reviewFilter)
+      ? draft.reviewFilter
+      : "all",
+  );
+  const [history, setHistory] = useState(() => loadHistory(course.historyKey));
   const [selectedHistoryItem, setSelectedHistoryItem] = useState(null);
   const hasSavedRef = useRef(false);
   const answersRef = useRef(answers);
@@ -228,7 +349,7 @@ function App() {
       if (quizQuestions.length === 0) return;
       const currentAnswers = answersSnapshot ?? answers;
       const correctCount = quizQuestions.filter(
-        (item, index) => currentAnswers[index] === item.answer,
+        (item, index) => isCorrectAnswer(item, currentAnswers[index]),
       ).length;
       const score = ((correctCount / quizQuestions.length) * 10).toFixed(1);
 
@@ -244,19 +365,21 @@ function App() {
           question: q.question,
           options: q.options,
           answer: q.answer,
+          additionalAnswers: q.additionalAnswers,
+          suggestedAnswer: q.suggestedAnswer,
           userAnswer: currentAnswers[index] || null,
-          isCorrect: currentAnswers[index] === q.answer,
+          isCorrect: isCorrectAnswer(q, currentAnswers[index]),
         })),
       };
 
       setHistory((prev) => {
         const newHistory = [historyItem, ...prev].slice(0, 20); // Keep max 20 records
-        saveHistory(newHistory);
+        saveHistory(course.historyKey, newHistory);
         return newHistory;
       });
       hasSavedRef.current = true;
     },
-    [answers, quizQuestions],
+    [answers, course.historyKey, quizQuestions],
   );
 
   useEffect(() => {
@@ -264,51 +387,11 @@ function App() {
   }, [answers]);
 
   useEffect(() => {
-    const draft = loadQuizDraft();
-    if (!draft || !draft.quizQuestions?.length) {
-      return;
-    }
-
-    const restoredIndex = clamp(
-      Number(draft.currentIndex) || 0,
-      0,
-      Math.max(draft.quizQuestions.length - 1, 0),
-    );
-
-    setSelectedTopics(
-      Array.isArray(draft.selectedTopics) && draft.selectedTopics.length
-        ? draft.selectedTopics
-        : topics.map((topic) => topic.id),
-    );
-    setQuestionCount(
-      clamp(
-        Number(draft.questionCount) || draft.quizQuestions.length,
-        1,
-        Math.max(draft.quizQuestions.length, 1),
-      ),
-    );
-    setQuizQuestions(draft.quizQuestions);
-    setAnswers(
-      draft.answers && typeof draft.answers === "object" ? draft.answers : {},
-    );
-    setRemainingSeconds(Math.max(Number(draft.remainingSeconds) || 0, 0));
-    setTimeUp(Boolean(draft.timeUp));
-    setShowReview(Boolean(draft.showReview));
-    setCurrentIndex(restoredIndex);
-    setReviewFilter(
-      ["all", "correct", "wrong"].includes(draft.reviewFilter)
-        ? draft.reviewFilter
-        : "all",
-    );
-    setPhase("quiz");
-  }, [topics]);
-
-  useEffect(() => {
     if (phase !== "quiz" || !quizQuestions.length) {
       return;
     }
 
-    saveQuizDraft({
+    saveQuizDraft(course.draftKey, {
       phase,
       selectedTopics,
       questionCount,
@@ -321,6 +404,7 @@ function App() {
       reviewFilter,
     });
   }, [
+    course.draftKey,
     phase,
     selectedTopics,
     questionCount,
@@ -386,8 +470,12 @@ function App() {
       return;
     }
     hasSavedRef.current = false;
-    const desired = clamp(Number(questionCount) || 1, 1, maxAvailable);
-    const questions = buildQuestionSet(selectedTopicItems, desired);
+    const desired = clamp(Math.trunc(questionCount) || 1, 1, maxAvailable);
+    const questions = buildQuestionSet(
+      selectedTopicItems,
+      desired,
+      course.shuffleOptions,
+    );
     setQuizQuestions(questions);
     setAnswers({});
     setRemainingSeconds(desired * 60);
@@ -425,7 +513,7 @@ function App() {
     setReviewFilter("all");
     setSelectedHistoryItem(null);
     hasSavedRef.current = false;
-    clearQuizDraft();
+    clearQuizDraft(course.draftKey);
   };
 
   const handleViewHistoryDetail = (item) => {
@@ -437,12 +525,12 @@ function App() {
   const handleDeleteHistory = (itemId) => {
     const newHistory = history.filter((item) => item.id !== itemId);
     setHistory(newHistory);
-    saveHistory(newHistory);
+    saveHistory(course.historyKey, newHistory);
   };
 
   const handleClearAllHistory = () => {
     setHistory([]);
-    saveHistory([]);
+    saveHistory(course.historyKey, []);
   };
 
   const handleNext = () => {
@@ -454,20 +542,7 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <header className="hero">
-        <div className="hero-title">
-          <h1>
-            Trắc nghiệm <br />
-            Nguyên lý Hệ Điều Hành
-            <span className="title-sub">Cô Khang</span>
-          </h1>
-        </div>
-        <div className="hero-meta">
-          <p className="author">Phát triển bởi Đặng Lam Sơn</p>
-        </div>
-      </header>
-
+    <>
       {phase === "setup" ? (
         <>
           <section className="panel setup">
@@ -481,7 +556,7 @@ function App() {
                   max={maxAvailable}
                   value={questionCount}
                   onChange={(event) => {
-                    const raw = Number(event.target.value);
+                    const raw = Math.trunc(Number(event.target.value));
                     const next = clamp(raw || 1, 1, Math.max(maxAvailable, 1));
                     setQuestionCount(next);
                   }}
@@ -495,6 +570,7 @@ function App() {
               <button
                 className="dropdown-trigger"
                 type="button"
+                aria-expanded={isDropdownOpen}
                 onClick={() => setIsDropdownOpen((prev) => !prev)}
               >
                 <span>
@@ -544,6 +620,17 @@ function App() {
               Bắt đầu làm bài
             </button>
           </section>
+
+          {course.discussionQuestions && (
+            <details className="panel discussion">
+              <summary>Bài 2 · Câu hỏi tự luận ({course.discussionQuestions.length})</summary>
+              <ol>
+                {course.discussionQuestions.map((question) => (
+                  <li key={question}>{question}</li>
+                ))}
+              </ol>
+            </details>
+          )}
 
           {history.length > 0 && (
             <section className="history-home">
@@ -665,10 +752,6 @@ function App() {
               const selectedOption = item.options.find(
                 (opt) => opt.key === item.userAnswer,
               );
-              const correctOption = item.options.find(
-                (opt) => opt.key === item.answer,
-              );
-
               return (
                 <div
                   key={index}
@@ -686,8 +769,8 @@ function App() {
                   </p>
                   {!item.isCorrect && (
                     <p className="review-answer correct-answer">
-                      Đáp án đúng: {item.answer.toUpperCase()}.{" "}
-                      {correctOption?.text || ""}
+                      {item.suggestedAnswer ? "Đáp án gợi ý" : "Đáp án đúng"}{" "}
+                      {formatCorrectAnswers(item)}
                     </p>
                   )}
                   {item.isCorrect && (
@@ -750,12 +833,9 @@ function App() {
                   {currentQuestion.options.map((option) => {
                     const selectedAnswer = answers[currentIndex];
                     const isChosen = selectedAnswer === option.key;
-                    const isCorrect =
-                      selectedAnswer && option.key === currentQuestion.answer;
-                    const isWrong =
-                      selectedAnswer &&
-                      option.key === selectedAnswer &&
-                      option.key !== currentQuestion.answer;
+                    const optionIsCorrect = isCorrectAnswer(currentQuestion, option.key);
+                    const isCorrect = selectedAnswer && optionIsCorrect;
+                    const isWrong = isChosen && !optionIsCorrect;
                     return (
                       <button
                         key={option.key}
@@ -769,17 +849,33 @@ function App() {
                         <span className="opt-key">
                           {option.key.toUpperCase()}
                         </span>
-                        <span className="opt-text">{option.text}</span>
+                        <span className="opt-text">
+                          {option.image ? (
+                            <img
+                              className="option-diagram"
+                              src={`${import.meta.env.BASE_URL}${option.image}`}
+                              alt={option.text}
+                            />
+                          ) : (
+                            option.text
+                          )}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-                {answers[currentIndex] && (
-                  <details className="explain" open>
-                    <summary>Giải thích</summary>
-                    <p>{currentQuestion.explanation}</p>
-                  </details>
-                )}
+                {(answers[currentIndex] || (isReview && currentQuestion.suggestedAnswer)) &&
+                  (currentQuestion.explanation || currentQuestion.suggestedAnswer) && (
+                    <details key={currentQuestion.id} className="explain" open>
+                      <summary>
+                        {currentQuestion.suggestedAnswer ? "Đáp án gợi ý" : "Giải thích"}
+                      </summary>
+                      {currentQuestion.suggestedAnswer && (
+                        <strong>{currentQuestion.answer.toUpperCase()}</strong>
+                      )}
+                      {currentQuestion.explanation && <p>{currentQuestion.explanation}</p>}
+                    </details>
+                  )}
               </article>
 
               <div className="question-nav">
@@ -821,7 +917,7 @@ function App() {
               <h2>Tổng kết bài làm</h2>
               {(() => {
                 const correctCount = quizQuestions.filter(
-                  (item, index) => answers[index] === item.answer,
+                  (item, index) => isCorrectAnswer(item, answers[index]),
                 ).length;
                 const wrongCount = answeredCount - correctCount;
                 const score = (
@@ -877,7 +973,7 @@ function App() {
               <div className="review-grid">
                 {quizQuestions.map((item, index) => {
                   const selectedAnswer = answers[index];
-                  const isCorrect = selectedAnswer === item.answer;
+                  const isCorrect = isCorrectAnswer(item, selectedAnswer);
 
                   // Filter logic
                   if (reviewFilter === "correct" && !isCorrect) return null;
@@ -885,9 +981,6 @@ function App() {
 
                   const selectedOption = item.options.find(
                     (opt) => opt.key === selectedAnswer,
-                  );
-                  const correctOption = item.options.find(
-                    (opt) => opt.key === item.answer,
                   );
                   return (
                     <div
@@ -906,8 +999,8 @@ function App() {
                       </p>
                       {!isCorrect && (
                         <p className="review-answer correct-answer">
-                          Đáp án đúng: {item.answer.toUpperCase()}.{" "}
-                          {correctOption?.text || ""}
+                          {item.suggestedAnswer ? "Đáp án gợi ý" : "Đáp án đúng"}{" "}
+                          {formatCorrectAnswers(item)}
                         </p>
                       )}
                       {isCorrect && (
@@ -923,7 +1016,7 @@ function App() {
           )}
         </section>
       )}
-    </div>
+    </>
   );
 }
 

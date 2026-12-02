@@ -56,6 +56,32 @@
   font-size: 12px;
 }
 
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.course-nav a {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.course-nav a:hover {
+  border-color: var(--accent);
+}
+
+.course-nav a[aria-current="page"] {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: #fff;
+}
+
 .panel {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -67,6 +93,19 @@
 .setup {
   display: grid;
   gap: 20px;
+}
+
+.discussion summary {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.discussion ol {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 0;
+  padding-left: 24px;
 }
 
 .field {
@@ -329,6 +368,7 @@ input[type="checkbox"] {
 }
 
 .opt-key {
+  flex-shrink: 0;
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -343,6 +383,12 @@ input[type="checkbox"] {
 .opt-text {
   flex: 1;
   font-weight: 400;
+}
+
+.option-diagram {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
 }
 
 .explain {

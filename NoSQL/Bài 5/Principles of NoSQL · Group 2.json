@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "question": "What is the aim of NoSQL?",
+    "options": {
+      "a": "NoSQL is not suitable for storing structured data.",
+      "b": "NoSQL databases allow storing non-structured data.",
+      "c": "NoSQL is a new data format to store large datasets.",
+      "d": "NoSQL provides an alternative to SQL databases to store textual data."
+    },
+    "answer": "b",
+    "explanation": "The PDF marks C. NoSQL refers to a family of non-relational databases. B is the best of the listed choices because many NoSQL databases can store data without a predefined structure."
+  },
+  {
+    "id": 2,
+    "question": "Which of the following is a strong feature for NoSQL databases?",
+    "options": {
+      "a": "Higher Scalability",
+      "b": "Cost Effecitve",
+      "c": "Support flexible schema",
+      "d": "All of the above"
+    },
+    "answer": "d"
+  },
+  {
+    "id": 3,
+    "question": "What are the types of NoSQL databases?",
+    "options": {
+      "a": "Document databases",
+      "b": "Key-value stores",
+      "c": "Graph & Column-oriented databases.",
+      "d": "All of the above"
+    },
+    "answer": "d"
+  },
+  {
+    "id": 4,
+    "question": "Which of the following is not a valid NoSQL database?",
+    "options": {
+      "a": "Cassandra",
+      "b": "Scylla",
+      "c": "Handhoop / Hbase",
+      "d": "PostgreSQL"
+    },
+    "answer": "d"
+  },
+  {
+    "id": 5,
+    "question": "Does NoSQL databases prohibits the use of SQL?",
+    "options": {
+      "a": "Yes",
+      "b": "No"
+    },
+    "answer": "b"
+  },
+  {
+    "id": 6,
+    "question": "What is NoSQL database?",
+    "options": {
+      "a": "NoSQL is a database is an enhanced form of RDBMS.",
+      "b": "NoSQL is database that is built with enhancements to DBMS.",
+      "c": "NoSQL is a database that is built on ways and means other than tables and columns.",
+      "d": "None of the Above"
+    },
+    "answer": "c",
+    "explanation": "C is the intended choice. NoSQL databases use data models outside the traditional relational model. Wide-column stores can still organize data in rows and columns."
+  },
+  {
+    "id": 7,
+    "question": "NoSQL can be referred to as .............",
+    "options": {
+      "a": "No SQL",
+      "b": "Only SQL",
+      "c": "Not Only SQL",
+      "d": "SQL Undefined"
+    },
+    "answer": "c"
+  },
+  {
+    "id": 8,
+    "question": "Which of the following represent column in NoSQL __________.",
+    "options": {
+      "a": "Field",
+      "b": "Database",
+      "c": "Collection",
+      "d": "Document"
+    },
+    "answer": "a",
+    "explanation": "A field is the closest analogue of a relational column in a document database. Terminology differs across NoSQL data models."
+  },
+  {
+    "id": 9,
+    "question": "The core principle of NoSQL is ...........",
+    "options": {
+      "a": "High availability",
+      "b": "Low availability",
+      "c": "Both High & Low availability",
+      "d": "None of above"
+    },
+    "answer": "a",
+    "explanation": "A is the intended choice. High availability is a common design goal. Availability and consistency guarantees depend on the particular database and its configuration."
+  },
+  {
+    "id": 10,
+    "question": "NoSQL databases is used mainly for handling large volumes of ______________ data.",
+    "options": {
+      "a": "structured",
+      "b": "unstructured",
+      "c": "semi-structured",
+      "d": "None of above"
+    },
+    "answer": "b",
+    "explanation": "B is the intended answer in the PDF. NoSQL databases are often used for unstructured and semi-structured data, and can also store structured data."
+  },
+  {
+    "id": 11,
+    "question": "Which of the following is not an example of a NoSQL database management system?",
+    "options": {
+      "a": "HBase",
+      "b": "MongoDB",
+      "c": "CouchDB",
+      "d": "PostgreSQL"
+    },
+    "answer": "d"
+  },
+  {
+    "id": 12,
+    "question": "Which of the following is a characteristic of a NoSQL database?",
+    "options": {
+      "a": "Uses JSON",
+      "b": "Needs a schema",
+      "c": "Requires JOINs",
+      "d": "Uses tables for storage"
+    },
+    "answer": "a",
+    "explanation": "A fits JSON-oriented document databases. Other NoSQL systems can use different formats, and MongoDB represents documents internally as BSON."
+  },
+  {
+    "id": 13,
+    "question": "Which of the following is a reason to use an SQL database?",
+    "options": {
+      "a": "It's ACID-compliant.",
+      "b": "It can easily store unstructured data. It's ACID-compliant.",
+      "c": "It can enable development in the cloud",
+      "d": "None of above"
+    },
+    "answer": "a"
+  },
+  {
+    "id": 14,
+    "question": "Which of the following is true of nosql databases?",
+    "options": {
+      "a": "They do not support very large amounts of sparse data.",
+      "b": "They do not support distributed database architectures.",
+      "c": "They are not based on the relational model",
+      "d": "They are geared toward transaction consistency rather than performance."
+    },
+    "answer": "c"
+  },
+  {
+    "id": 15,
+    "question": "NoSQL databases are increasingly used in ....................",
+    "options": {
+      "a": "Big data",
+      "b": "Real-time web applications",
+      "c": "Both Big data & Real-time web applications",
+      "d": "None of the above"
+    },
+    "answer": "c"
+  },
+  {
+    "id": 16,
+    "question": "What are the disadvantages of NoSQL databases?",
+    "options": {
+      "a": "Limited query capabilities",
+      "b": "The learning curve is stiff for new developers",
+      "c": "Doesn’t work as well with relational data",
+      "d": "All of the above"
+    },
+    "answer": "d"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "question": "Does MongoDB supports ACID (The transaction manager ensures these attributes: Atomicity, Consistency, Isolation, Durability)?",
+    "options": {
+      "a": "No",
+      "b": "Yes. MongoDB version 1.0 supports ACID.",
+      "c": "Yes. MongoDB version 2.0 supports ACID.",
+      "d": "Yes. MongoDB version 3.0 supports ACID.",
+      "e": "Yes. MongoDB version 4.0 supports ACID."
+    },
+    "suggestedAnswer": true,
+    "answer": "e",
+    "explanation": "MongoDB 4.0 introduced multi-document ACID transactions for replica sets. Single-document writes were already atomic."
+  },
+  {
+    "id": 2,
+    "question": "In which format does MongoDB represent document structure?",
+    "options": {
+      "a": "JSON",
+      "b": "BSON",
+      "c": "XML",
+      "d": "All are correct"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "MongoDB represents documents in BSON, a binary document format."
+  },
+  {
+    "id": 3,
+    "question": "Is MongoDB suitable for representing relationships between data?",
+    "options": {
+      "a": "Yes",
+      "b": "No",
+      "c": "All are correct"
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "MongoDB can model relationships by embedding related data or storing references between documents. Suitability depends on the access pattern."
+  },
+  {
+    "id": 4,
+    "question": "Which diagram shows the complete MongoDB scale-out architecture, including the client applications?",
+    "options": {
+      "a": "A mongos router, three config servers, and two data shards",
+      "b": "Applications and drivers, a mongos router, and two data shards",
+      "c": "Applications and drivers, a mongos router, three config servers, and two data shards",
+      "d": "All are correct"
+    },
+    "suggestedAnswer": true,
+    "answer": "c",
+    "explanation": "C shows clients and drivers connecting through a mongos router, config servers that hold the cluster metadata, and multiple data shards. A omits the clients and B omits the config servers.",
+    "optionImages": {
+      "a": "nosql/mongodb-architecture-a.png",
+      "b": "nosql/mongodb-architecture-b.png",
+      "c": "nosql/mongodb-architecture-c.png"
+    }
+  },
+  {
+    "id": 5,
+    "question": "Explain the concept of the “upsert” operation in MongoDB.",
+    "options": {
+      "a": "In MongoDB, “upsert” is a compound of ‘update’ and ‘insert’. It’s an operation that updates existing documents based on certain criteria or inserts a new document if no document matches the criteria. The upsert option in the update() method facilitates this.",
+      "b": "In MongoDB, “upsert” is a compound of ‘delete’ and ‘insert’. It’s an operation that deletes existing documents based on certain criteria or inserts a new document if no document matches the criteria. The upsert option in the update() method facilitates this.",
+      "c": "In MongoDB, “upsert” is a compound of ‘update’ and ‘delete’. It’s an operation that updates existing documents based on certain criteria or delete a new document if no document matches the criteria. The upsert option in the update() method facilitates this.",
+      "d": "All are incorrect."
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "An upsert updates matching documents or inserts a document when there is no match."
+  },
+  {
+    "id": 6,
+    "question": "Does MongoDB support foreign key constraints?",
+    "options": {
+      "a": "No, MongoDB doesn’t support foreign key constraints. Because of the document structure, MongoDB provides flexible ways to define relationships.",
+      "b": "Yes, MongoDB support foreign key constraints. Because of the document structure, MongoDB provides flexible ways to define relationships."
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "MongoDB supports relationships using references or embedded documents. The application can enforce referential integrity when required."
+  }
+]

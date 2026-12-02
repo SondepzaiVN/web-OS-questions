@@ -1,0 +1,203 @@
+[
+  {
+    "id": 1,
+    "question": "A table in Oracle is a ______ in Riak",
+    "options": {
+      "a": "Bucket",
+      "b": "Variable",
+      "c": "Object",
+      "d": "Table"
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "A Riak bucket groups keys and their objects. It is roughly analogous to a relational table for this comparison."
+  },
+  {
+    "id": 2,
+    "question": "A row in Oracle is a _______ in Riak",
+    "options": {
+      "a": "Collection",
+      "b": "Key-value",
+      "c": "Database",
+      "d": "Table"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "A Riak object associates a key and value, analogous here to an individual row."
+  },
+  {
+    "id": 3,
+    "question": "A rowid in Oracle is a _____ in Riak",
+    "options": {
+      "a": "Key",
+      "b": "Value",
+      "c": "All are correct"
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "The key identifies a value within its bucket."
+  },
+  {
+    "id": 4,
+    "question": "A key-value database is primarily used when all access to the database is via:",
+    "options": {
+      "a": "A primary key",
+      "b": "A value",
+      "c": "All are correct"
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "Key-value stores primarily look up values by key."
+  },
+  {
+    "id": 5,
+    "question": "Since key-value stores always use primary key access, they generally have poor performance but scale well (T/F)",
+    "options": {
+      "a": "TRUE",
+      "b": "FALSE"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "A direct lookup by key is generally efficient, and keys can be distributed across nodes to scale."
+  },
+  {
+    "id": 6,
+    "question": "P2P Replication: Consistency (N = replication factor (typical default: N = 3), W = data must be written at least at W nodes, R = data must be read at least from R nodes). If replication factor N = 5, quora W = 3. Which of the following statements is correct?",
+    "options": {
+      "a": "Write is reported as successful only when reported as a successful on >= 3 nodes. Tolerate N – W = 2 nodes being down for write operations.",
+      "b": "Write is reported as successful only when reported as a successful on >= 2 nodes. Tolerate N – W = 3 nodes being down for write operations.",
+      "c": "Write is reported as successful only when reported as a successful on >= 2 nodes. Tolerate N – W = 2 nodes being down for write operations.",
+      "d": "Write is reported as successful only when reported as a successful on >= 3 nodes. Tolerate N – W = 3 nodes being down for write operations."
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "W = 3 requires three write acknowledgments. With N = 5, as many as two replicas can be unavailable while still meeting W."
+  },
+  {
+    "id": 7,
+    "question": "If i have a cluster of NoSQL nodes with N equal to 5 and W equal to 2, what is the smallest value of R I can use to ensure strong consistency?",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "4",
+      "d": "5"
+    },
+    "suggestedAnswer": true,
+    "answer": "c",
+    "explanation": "For the exercise’s fixed-replica quorum model, R + W must exceed N for the read and write quorums to overlap. With N = 5 and W = 2, the smallest R is 4."
+  },
+  {
+    "id": 8,
+    "question": "If I have a cluster of NoSQL nodes with N equal to 5 and W equal to 3, what is the smallest value of R I can use to ensure strong consistency?",
+    "options": {
+      "a": "1",
+      "b": "2",
+      "c": "3",
+      "d": "4"
+    },
+    "suggestedAnswer": true,
+    "answer": "c",
+    "explanation": "For the exercise’s fixed-replica quorum model, R + W must exceed N. With N = 5 and W = 3, the smallest R is 3."
+  },
+  {
+    "id": 9,
+    "question": "Simple hash table, primarily used when all access to the database is via a primary key.",
+    "options": {
+      "a": "Key-value store",
+      "b": "Document store",
+      "c": "Column-family store",
+      "d": "Graph store"
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "A key-value store associates keys with values and commonly uses a hash-based lookup."
+  },
+  {
+    "id": 10,
+    "question": "The simplest NoSQL data stores to use from an API perspective.",
+    "options": {
+      "a": "Key-value stores",
+      "b": "Document stores",
+      "c": "Column-family stores",
+      "d": "Graph stores"
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "A basic key-value API needs operations such as get, put, and delete by key."
+  },
+  {
+    "id": 11,
+    "question": "Riak lets us store keys into ….",
+    "options": {
+      "a": "Collections",
+      "b": "Objects",
+      "c": "Buckets",
+      "d": "All are correct"
+    },
+    "suggestedAnswer": true,
+    "answer": "c",
+    "explanation": "Riak stores keys and their associated objects within named buckets."
+  },
+  {
+    "id": 12,
+    "question": "In distributed key-value store implementations, the _____ ____ model of consistency is applied.",
+    "options": {
+      "a": "Eventually consistent",
+      "b": "Strongly consistent"
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "Many distributed key-value stores are eventually consistent by default. Specific products or configurations may offer stronger guarantees."
+  },
+  {
+    "id": 13,
+    "question": "Two ways of resolving update conflicts",
+    "options": {
+      "a": "1)The newest writes loose and the older writes wins. 2) Both (all) values are returned allowing the client to resolve the conflict.",
+      "b": "1)The newest write wins and the older writes loose. 2) Both (all) values are returned allowing the client to resolve the conflict.",
+      "c": "1)The newest write wins and the older writes loose. 2) Both (all) values are returned not allowing the client to resolve the conflict.",
+      "d": "All are correct"
+    },
+    "suggestedAnswer": true,
+    "answer": "b",
+    "explanation": "Two approaches are last-write-wins and returning conflicting versions so the client can resolve them."
+  },
+  {
+    "id": 14,
+    "question": "Riak uses the concept of ____ implemented by using the W value replication factor during the write API call.",
+    "options": {
+      "a": "Quorum",
+      "b": "Sharding"
+    },
+    "suggestedAnswer": true,
+    "answer": "a",
+    "explanation": "The write quorum W specifies how many replica acknowledgments are required for a successful write."
+  },
+  {
+    "id": 15,
+    "question": "Suitable Use Cases for Key-Value stores.",
+    "options": {
+      "a": "Storing Session Information",
+      "b": "User Profiles, Preferences",
+      "c": "Shopping Cart Data",
+      "d": "All are correct"
+    },
+    "suggestedAnswer": true,
+    "answer": "d",
+    "explanation": "Sessions, preferences, and carts can each be retrieved by a known session, user, or cart key."
+  },
+  {
+    "id": 16,
+    "question": "Unsuitable Use Cases for Key-Value stores.",
+    "options": {
+      "a": "Relationships among data",
+      "b": "Multi-operation transactions",
+      "c": "Query by data",
+      "d": "Operations by Sets",
+      "e": "All of the above"
+    },
+    "suggestedAnswer": true,
+    "answer": "e",
+    "explanation": "A simple key-value interface is poorly suited to relationships, multi-operation transactions, queries by value, and operations on sets of records."
+  }
+]

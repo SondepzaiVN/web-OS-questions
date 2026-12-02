@@ -1,0 +1,118 @@
+[
+  {
+    "id": 1,
+    "question": "Which of the following is not a NoSQL database?",
+    "options": {
+      "a": "SQL Server",
+      "b": "MongoDB",
+      "c": "Cassandra",
+      "d": "None of the mentioned"
+    },
+    "answer": "a"
+  },
+  {
+    "id": 2,
+    "question": "Which of the following is a NoSQL Database Type?",
+    "options": {
+      "a": "SQL",
+      "b": "Document databases",
+      "c": "JSON",
+      "d": "All of the mentioned"
+    },
+    "answer": "b"
+  },
+  {
+    "id": 3,
+    "question": "Point out the wrong statement.",
+    "options": {
+      "a": "Non Relational databases require that schemas be defined before you can add data",
+      "b": "NoSQL databases are built to allow the insertion of data without a predefined schema",
+      "c": "NewSQL databases are built to allow the insertion of data without a predefined schema",
+      "d": "All of the mentioned"
+    },
+    "answer": "a",
+    "explanation": "Sanfoundry grades A. Many non-relational databases allow flexible schemas. Option C is also misleading as a general statement because NewSQL typically retains the relational model and schemas."
+  },
+  {
+    "id": 4,
+    "question": "Most NoSQL databases support automatic __________ meaning that you get high availability and disaster recovery.",
+    "options": {
+      "a": "processing",
+      "b": "scalability",
+      "c": "replication",
+      "d": "all of the mentioned"
+    },
+    "answer": "c"
+  },
+  {
+    "id": 5,
+    "question": "________ stores are used to store information about networks, such as social connections.",
+    "options": {
+      "a": "Key-value",
+      "b": "Wide-column",
+      "c": "Document",
+      "d": "Graph"
+    },
+    "answer": "d"
+  },
+  {
+    "id": 6,
+    "question": "NoSQL databases is used mainly for handling large volumes of ______________ data.",
+    "options": {
+      "a": "unstructured",
+      "b": "structured",
+      "c": "semi-structured",
+      "d": "all of the mentioned"
+    },
+    "answer": "a",
+    "explanation": "A is the intended answer in the PDF. NoSQL databases are often chosen for large volumes of unstructured or semi-structured data, and they can also store structured data."
+  },
+  {
+    "id": 7,
+    "question": "Which statement about document databases and NoSQL is accurate?",
+    "options": {
+      "a": "A document can include arrays and nested objects.",
+      "b": "MongoDB provides official drivers for multiple programming languages.",
+      "c": "NoSQL can offer better scaling and performance for suitable workloads.",
+      "d": "A, B, and C"
+    },
+    "answer": "d",
+    "explanation": "Sanfoundry selects the combined option. Performance and scalability depend on the database and workload."
+  },
+  {
+    "id": 8,
+    "question": "A design uses partition keys and tables of columns across a distributed cluster. Which database below is a wide-column example?",
+    "options": {
+      "a": "Apache Cassandra",
+      "b": "Riak KV",
+      "c": "MongoDB",
+      "d": "Redis"
+    },
+    "answer": "a",
+    "explanation": "Apache Cassandra is the wide-column database in this list."
+  },
+  {
+    "id": 9,
+    "question": "Which network does Sanfoundry name in its question about distributing a database across servers using shared storage?",
+    "options": {
+      "a": "Local area network (LAN)",
+      "b": "Storage area network (SAN)",
+      "c": "Metropolitan area network (MAN)",
+      "d": "All three network types"
+    },
+    "answer": "b",
+    "explanation": "Sanfoundry grades SAN for this question. In MongoDB, sharding distributes data among shards with a shard key. A SAN is a storage networking technology."
+  },
+  {
+    "id": 10,
+    "question": "A database supports basic lookups by associating each identifier directly with a stored value. What is the simplest NoSQL model for this use case?",
+    "options": {
+      "a": "Key-value store",
+      "b": "Wide-column store",
+      "c": "Document store",
+      "d": "All three models"
+    },
+    "answer": "a",
+    "explanation": "A key-value store matches the use case by retrieving a value directly from its key."
+  }
+]
