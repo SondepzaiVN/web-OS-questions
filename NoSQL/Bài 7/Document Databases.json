@@ -49,7 +49,7 @@
     },
     "suggestedAnswer": true,
     "answer": "c",
-    "explanation": "C shows clients and drivers connecting through a mongos router, config servers that hold the cluster metadata, and multiple data shards. A omits the clients and B omits the config servers.",
+    "explanation": "The complete diagram shows clients and drivers connecting through a mongos router, config servers that hold the cluster metadata, and multiple data shards.",
     "optionImages": {
       "a": "nosql/mongodb-architecture-a.png",
       "b": "nosql/mongodb-architecture-b.png",

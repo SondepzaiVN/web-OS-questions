@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import discussionQuestions from "../NoSQL/Discussion.json";
 
@@ -9,16 +9,34 @@ const courses = {
     questionModules: import.meta.glob("../Question/*/*.json", { eager: true }),
     historyKey: "quiz_history",
     draftKey: "quiz_draft",
-    shuffleOptions: true,
   },
   nosql: {
     title: "Cơ sở dữ liệu NoSQL",
     questionModules: import.meta.glob("../NoSQL/*/*.json", { eager: true }),
     historyKey: "quiz_history_nosql",
     draftKey: "quiz_draft_nosql",
+    refreshDraft: true,
     discussionQuestions,
   },
+  mmt: {
+    title: "Mạng máy tính",
+    subtitle: "CT112",
+    historyKey: "quiz_history_mmt",
+    draftKey: "quiz_draft_mmt",
+    refreshDraft: true,
+  },
 };
+
+const networkQuestionFiles = import.meta.glob(
+  "../ComputerNetworks/CT112/*.json",
+);
+const NetworksQuiz = lazy(async () => {
+  const entries = await Promise.all(
+    Object.entries(networkQuestionFiles).map(async ([path, load]) => [path, await load()]),
+  );
+  const course = { ...courses.mmt, questionModules: Object.fromEntries(entries) };
+  return { default: () => <CourseQuiz course={course} /> };
+});
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 
@@ -37,14 +55,63 @@ const formatTime = (seconds) => {
   return `${minutes}:${String(secs).padStart(2, "0")}`;
 };
 
-const isCorrectAnswer = (question, key) =>
-  key === question.answer || (question.additionalAnswers?.includes(key) ?? false);
+const normalizeAnswer = (text) => text.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
 
-const formatCorrectAnswers = (question) =>
-  question.options
+const isCorrectAnswer = (question, response) => {
+  if (!question.answer || !response) return false;
+  if (Array.isArray(question.answer)) {
+    return Array.isArray(response) && question.answer.every(
+      (value, index) => normalizeAnswer(value) === normalizeAnswer(response[index] ?? ""),
+    );
+  }
+  return response === question.answer || (question.additionalAnswers?.includes(response) ?? false);
+};
+
+const formatResponse = (question, response) => {
+  if (!response) return "Chưa trả lời";
+  if (Array.isArray(response)) {
+    return response.map((value, index) => `${question.fields[index]} – ${value}`).join("\n");
+  }
+  const option = question.options.find(({ key }) => key === response);
+  return `${response.toUpperCase()}. ${option?.text ?? ""}`;
+};
+
+const formatCorrectAnswers = (question) => Array.isArray(question.answer)
+  ? formatResponse(question, question.answer)
+  : question.options
     .filter((option) => isCorrectAnswer(question, option.key))
     .map((option) => `${option.key.toUpperCase()}. ${option.text}`)
     .join(" / ");
+
+const summarizeQuiz = (questions, responses) => {
+  let correctCount = 0;
+  let wrongCount = 0;
+  let ungraded = 0;
+  for (const [index, question] of questions.entries()) {
+    if (!question.answer) ungraded += 1;
+    else if (isCorrectAnswer(question, responses[index])) correctCount += 1;
+    else if (responses[index]) wrongCount += 1;
+  }
+  const totalGraded = questions.length - ungraded;
+  return {
+    correctCount, wrongCount, ungraded,
+    unanswered: questions.length - Object.keys(responses).length,
+    score: totalGraded ? ((correctCount / totalGraded) * 10).toFixed(1) : null,
+  };
+};
+
+const mapAnswerKeys = (item, options) => {
+  const originalKey = (option) => option.originalKey ?? option.key;
+  return {
+    answer:
+      options.find((option) => originalKey(option) === item.answer)?.key ??
+      item.answer,
+    additionalAnswers: item.additionalAnswers &&
+      options
+        .filter((option) => item.additionalAnswers.includes(originalKey(option)))
+        .map((option) => option.key),
+  };
+};
 
 const buildTopics = (questionModules) => {
   const entries = Object.entries(questionModules);
@@ -66,7 +133,7 @@ const buildTopics = (questionModules) => {
     .filter(Boolean);
 };
 
-const buildQuestionSet = (topics, desiredCount, shuffleOptions) => {
+const buildQuestionSet = (topics, desiredCount, previousOptionOrders) => {
   if (!topics.length || desiredCount <= 0) {
     return [];
   }
@@ -89,35 +156,36 @@ const buildQuestionSet = (topics, desiredCount, shuffleOptions) => {
   const picked = topics.flatMap((topic, index) => {
     const list = shuffle(topic.questions).slice(0, counts[index]);
     return list.map((item, itemIndex) => {
+      const id = `${topic.id}-${item.id ?? itemIndex}`;
+      const question = { ...item, id, chapter: topic.chapter, topic: topic.topic };
+      if (!item.options) return question;
       const labelOrder = Object.keys(item.options).sort();
       const originalOptions = labelOrder.map((key) => ({
         originalKey: key,
         text: item.options[key],
         image: item.optionImages?.[key],
       }));
-      const orderedOptions = shuffleOptions
-        ? shuffle(originalOptions)
-        : originalOptions;
-      const options = orderedOptions.map((option, index) => ({
+      const shuffledOptions = item.fixedOptions ? originalOptions : shuffle(originalOptions);
+      const previousOrder = previousOptionOrders[id];
+      if (
+        !item.fixedOptions && shuffledOptions.length > 1 &&
+        shuffledOptions.length === previousOrder?.length &&
+        shuffledOptions.every(
+          (option, index) => option.originalKey === previousOrder[index],
+        )
+      ) {
+        [shuffledOptions[0], shuffledOptions[1]] = [
+          shuffledOptions[1], shuffledOptions[0],
+        ];
+      }
+      const options = shuffledOptions.map((option, index) => ({
         ...option,
         key: labelOrder[index],
       }));
-      const mappedAnswer =
-        options.find((option) => option.originalKey === item.answer)?.key ??
-        item.answer;
       return {
-        id: `${topic.id}-${item.id ?? itemIndex}`,
-        question: item.question,
+        ...question,
         options,
-        answer: mappedAnswer,
-        additionalAnswers: item.additionalAnswers &&
-          options
-            .filter((option) => item.additionalAnswers.includes(option.originalKey))
-            .map((option) => option.key),
-        explanation: item.explanation,
-        suggestedAnswer: item.suggestedAnswer,
-        chapter: topic.chapter,
-        topic: topic.topic,
+        ...mapAnswerKeys(item, options),
       };
     });
   });
@@ -125,7 +193,7 @@ const buildQuestionSet = (topics, desiredCount, shuffleOptions) => {
   return shuffle(picked);
 };
 
-const refreshNoSqlDraft = (draft, topics) => {
+const refreshQuizDraft = (draft, topics) => {
   if (
     !draft ||
     draft.timeUp ||
@@ -142,11 +210,17 @@ const refreshNoSqlDraft = (draft, topics) => {
   const quizQuestions = draft.quizQuestions.map((question) => {
     const current = questionsById.get(question.id);
     if (!current) return question;
+    const options = question.options?.map((option) => ({
+      ...option,
+      text: current.options?.[option.originalKey ?? option.key] ?? option.text,
+    }));
     return {
       ...question,
       question: current.question,
-      answer: current.answer,
-      additionalAnswers: current.additionalAnswers,
+      options,
+      ...(options ? mapAnswerKeys(current, options) : { answer: current.answer }),
+      fields: current.fields,
+      reference: current.reference,
       explanation: current.explanation,
     };
   });
@@ -202,6 +276,23 @@ const clearQuizDraft = (key) => {
   }
 };
 
+const loadOptionOrders = (key) => {
+  try {
+    const orders = JSON.parse(localStorage.getItem(key));
+    return orders && typeof orders === "object" ? orders : {};
+  } catch {
+    return {};
+  }
+};
+
+const saveOptionOrders = (key, orders) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(orders));
+  } catch {
+    console.warn("Không thể lưu thứ tự phương án");
+  }
+};
+
 const formatDate = (timestamp) => {
   const date = new Date(timestamp);
   return date.toLocaleString("vi-VN", {
@@ -213,7 +304,7 @@ const formatDate = (timestamp) => {
   });
 };
 
-const renderQuestionContent = (text) => {
+const renderQuestionContent = (text, images, table) => {
   if (!text) {
     return null;
   }
@@ -229,11 +320,129 @@ const renderQuestionContent = (text) => {
         </pre>
       )}
       {note && <p className="question-note">{note}</p>}
+      {table && (
+        <div className="question-table">
+          <table>
+            <thead><tr>{table[0].map((cell, index) => <th key={index}>{cell}</th>)}</tr></thead>
+            <tbody>{table.slice(1).map((row, index) => (
+              <tr key={index}>{row.map((cell, column) => <td key={column}>{cell}</td>)}</tr>
+            ))}</tbody>
+          </table>
+        </div>
+      )}
+      {images?.length > 0 && (
+        <div className="question-images">
+          {images.map((image, index) => (
+            <img
+              key={image}
+              src={`${import.meta.env.BASE_URL}${image}`}
+              alt={
+                images.length === 1
+                  ? "Hình minh họa câu hỏi"
+                  : `Hình minh họa ${index + 1}`
+              }
+              loading="lazy"
+            />
+          ))}
+        </div>
+      )}
     </>
   );
 };
 
-const getCourseId = () => (window.location.hash === "#nosql" ? "nosql" : "os");
+function AnswerFields({ question, response, disabled, onSubmit }) {
+  const [values, setValues] = useState(() => question.fields.map(() => ""));
+  const currentValues = response ?? values;
+  const update = (index, value) => setValues((previous) =>
+    previous.map((entry, position) => position === index ? value : entry),
+  );
+  const matching = question.type === "matching" && question.choices?.length > 0;
+  if (question.type === "matching" && !matching) {
+    return (
+      <div className="answer-fields">
+        <p className="question-note">{question.reference}</p>
+        {!disabled && (
+          <button type="button" className="ghost" onClick={() => onSubmit(["Đã xem"])}>
+            Đã xem
+          </button>
+        )}
+      </div>
+    );
+  }
+  const renderField = (index) => matching ? (
+    <select
+      value={currentValues[index]}
+      onChange={(event) => update(index, event.target.value)}
+      disabled={disabled}
+      required
+    >
+      <option value="">Chọn mô tả</option>
+      {question.choices.map((choice) => <option key={choice}>{choice}</option>)}
+    </select>
+  ) : (
+    <input
+      type="text"
+      value={currentValues[index]}
+      onChange={(event) => update(index, event.target.value)}
+      disabled={disabled}
+      required
+    />
+  );
+  return (
+    <form className="answer-fields" onSubmit={(event) => {
+      event.preventDefault();
+      if (!disabled && currentValues.every((value) => value.trim())) {
+        onSubmit(currentValues.map((value) => value.trim()));
+      }
+    }}>
+      {question.type === "matching" ? (
+        <div className="question-table">
+          <table>
+            <thead><tr><th scope="col">Mục cần nối</th><th scope="col">Mô tả</th></tr></thead>
+            <tbody>{question.fields.map((field, index) => (
+              <tr key={field}>
+                <th scope="row">{field}</th>
+                <td><label className="match-field"><span>{field}</span>{renderField(index)}</label></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      ) : question.fields.map((field, index) => (
+        <label key={field}>{field}{renderField(index)}</label>
+      ))}
+      {!disabled && <button type="submit" className="primary">Kiểm tra đáp án</button>}
+      {response && question.answer && (
+        <p role="status">{isCorrectAnswer(question, response) ? "✓ Chính xác!" : "Đáp án cần đối chiếu lại."}</p>
+      )}
+    </form>
+  );
+}
+
+function ReviewQuestion({ question, index, response, filter }) {
+  const correct = isCorrectAnswer(question, response);
+  if (filter === "correct" && !correct) return null;
+  if (filter === "wrong" && (correct || !question.answer)) return null;
+  const status = question.answer ? (correct ? "correct" : "wrong") : "ungraded";
+  return (
+    <div className={`review-item review-${status}`}>
+      <p className="review-index">Câu {index + 1}</p>
+      <div className="review-question">
+        {renderQuestionContent(question.question, question.images, question.table)}
+      </div>
+      <p className={`review-answer ${status}`}>Bạn trả lời {formatResponse(question, response)}</p>
+      {question.answer ? (
+        <p className="review-answer correct-answer">
+          {correct ? "✓ Chính xác!" : `${question.suggestedAnswer ? "Đáp án gợi ý" : "Đáp án đúng"} ${formatCorrectAnswers(question)}`}
+        </p>
+      ) : <p className="review-answer">Tự đối chiếu{question.reference ? ` – ${question.reference}` : ""}</p>}
+    </div>
+  );
+}
+
+const getCourseId = () => {
+  const id = window.location.hash.slice(1);
+  return Object.hasOwn(courses, id) ? id : "os";
+};
 
 function App() {
   const [courseId, setCourseId] = useState(getCourseId);
@@ -276,16 +485,24 @@ function App() {
           </a>
         ))}
       </nav>
-      <CourseQuiz key={courseId} course={course} />
+      {courseId === "mmt" ? (
+        <Suspense fallback={<p role="status">Đang tải câu hỏi…</p>}>
+          <NetworksQuiz />
+        </Suspense>
+      ) : (
+        <CourseQuiz key={courseId} course={course} />
+      )}
     </div>
   );
 }
 
 function CourseQuiz({ course }) {
+  const optionOrderKey = `${course.draftKey}_previous_option_orders`;
+  const previousOptionOrdersRef = useRef(null);
   const topics = useMemo(() => buildTopics(course.questionModules), [course]);
   const [draft] = useState(() => {
     const saved = loadQuizDraft(course.draftKey);
-    return course === courses.nosql ? refreshNoSqlDraft(saved, topics) : saved;
+    return course.refreshDraft ? refreshQuizDraft(saved, topics) : saved;
   });
   const [selectedTopics, setSelectedTopics] = useState(() =>
     draft && Array.isArray(draft.selectedTopics) && draft.selectedTopics.length
@@ -368,27 +585,22 @@ function CourseQuiz({ course }) {
       if (hasSavedRef.current) return;
       if (quizQuestions.length === 0) return;
       const currentAnswers = answersSnapshot ?? answers;
-      const correctCount = quizQuestions.filter(
-        (item, index) => isCorrectAnswer(item, currentAnswers[index]),
-      ).length;
-      const score = ((correctCount / quizQuestions.length) * 10).toFixed(1);
-
       const historyItem = {
         id: Date.now(),
         timestamp: Date.now(),
         totalQuestions: quizQuestions.length,
-        correctCount,
-        wrongCount: Object.keys(currentAnswers).length - correctCount,
-        unanswered: quizQuestions.length - Object.keys(currentAnswers).length,
-        score,
+        ...summarizeQuiz(quizQuestions, currentAnswers),
         questions: quizQuestions.map((q, index) => ({
           question: q.question,
+          images: q.images,
+          table: q.table,
+          fields: q.fields,
           options: q.options,
           answer: q.answer,
           additionalAnswers: q.additionalAnswers,
           suggestedAnswer: q.suggestedAnswer,
+          reference: q.reference,
           userAnswer: currentAnswers[index] || null,
-          isCorrect: isCorrectAnswer(q, currentAnswers[index]),
         })),
       };
 
@@ -494,7 +706,7 @@ function CourseQuiz({ course }) {
     const questions = buildQuestionSet(
       selectedTopicItems,
       desired,
-      course.shuffleOptions,
+      previousOptionOrdersRef.current ?? loadOptionOrders(optionOrderKey),
     );
     setQuizQuestions(questions);
     setAnswers({});
@@ -523,6 +735,16 @@ function CourseQuiz({ course }) {
   };
 
   const handleReset = () => {
+    if (quizQuestions.length) {
+      const previousOptionOrders = Object.fromEntries(
+        quizQuestions.filter((question) => question.options).map((question) => [
+          question.id,
+          question.options.map((option) => option.originalKey ?? option.key),
+        ]),
+      );
+      previousOptionOrdersRef.current = previousOptionOrders;
+      saveOptionOrders(optionOrderKey, previousOptionOrders);
+    }
     setPhase("setup");
     setQuizQuestions([]);
     setAnswers({});
@@ -674,10 +896,10 @@ function CourseQuiz({ course }) {
                 {history.map((item) => (
                   <div
                     key={item.id}
-                    className={`history-card ${parseFloat(item.score) >= 5 ? "pass" : "fail"}`}
+                    className={`history-card ${item.score == null ? "" : parseFloat(item.score) >= 5 ? "pass" : "fail"}`}
                     onClick={() => handleViewHistoryDetail(item)}
                   >
-                    <div className="card-score">{item.score}</div>
+                    <div className="card-score">{item.score ?? "—"}</div>
                     <div className="card-info">
                       <p className="card-date">{formatDate(item.timestamp)}</p>
                       <p className="card-stats">
@@ -735,9 +957,15 @@ function CourseQuiz({ course }) {
             <div className="summary-item score">
               <span className="summary-label">Điểm số</span>
               <span className="summary-value">
-                {selectedHistoryItem.score}/10
+                {selectedHistoryItem.score == null ? "—" : `${selectedHistoryItem.score}/10`}
               </span>
             </div>
+            {selectedHistoryItem.ungraded > 0 && (
+              <div className="summary-item">
+                <span className="summary-label">Tự đối chiếu</span>
+                <span className="summary-value">{selectedHistoryItem.ungraded}</span>
+              </div>
+            )}
           </div>
 
           <div className="review-filters">
@@ -765,42 +993,15 @@ function CourseQuiz({ course }) {
           </div>
 
           <div className="review-grid">
-            {selectedHistoryItem.questions.map((item, index) => {
-              if (reviewFilter === "correct" && !item.isCorrect) return null;
-              if (reviewFilter === "wrong" && item.isCorrect) return null;
-
-              const selectedOption = item.options.find(
-                (opt) => opt.key === item.userAnswer,
-              );
-              return (
-                <div
-                  key={index}
-                  className={`review-item ${item.isCorrect ? "review-correct" : "review-wrong"}`}
-                >
-                  <p className="review-index">Câu {index + 1}</p>
-                  <div className="review-question">
-                    {renderQuestionContent(item.question)}
-                  </div>
-                  <p
-                    className={`review-answer ${item.isCorrect ? "correct" : "wrong"}`}
-                  >
-                    Bạn chọn:{" "}
-                    {item.userAnswer
-                      ? `${item.userAnswer.toUpperCase()}. ${selectedOption?.text || ""}`
-                      : "Chưa trả lời"}
-                  </p>
-                  {!item.isCorrect && (
-                    <p className="review-answer correct-answer">
-                      {item.suggestedAnswer ? "Đáp án gợi ý" : "Đáp án đúng"}{" "}
-                      {formatCorrectAnswers(item)}
-                    </p>
-                  )}
-                  {item.isCorrect && (
-                    <p className="review-answer correct-answer">✓ Chính xác!</p>
-                  )}
-                </div>
-              );
-            })}
+            {selectedHistoryItem.questions.map((item, index) => (
+              <ReviewQuestion
+                key={index}
+                question={item}
+                index={index}
+                response={item.userAnswer}
+                filter={reviewFilter}
+              />
+            ))}
           </div>
         </section>
       ) : (
@@ -851,15 +1052,27 @@ function CourseQuiz({ course }) {
                   </span>
                 </div>
                 <div className="question-text">
-                  {renderQuestionContent(currentQuestion.question)}
+                  {renderQuestionContent(
+                    currentQuestion.question,
+                    currentQuestion.images,
+                    currentQuestion.table,
+                  )}
                 </div>
-                <div className="options">
+                {currentQuestion.fields ? (
+                  <AnswerFields
+                    key={currentQuestion.id}
+                    question={currentQuestion}
+                    response={answers[currentIndex]}
+                    disabled={isReview || Boolean(answers[currentIndex])}
+                    onSubmit={(response) => handleSelect(currentIndex, response)}
+                  />
+                ) : <div className="options">
                   {currentQuestion.options.map((option) => {
                     const selectedAnswer = answers[currentIndex];
                     const isChosen = selectedAnswer === option.key;
                     const optionIsCorrect = isCorrectAnswer(currentQuestion, option.key);
                     const isCorrect = selectedAnswer && optionIsCorrect;
-                    const isWrong = isChosen && !optionIsCorrect;
+                    const isWrong = isChosen && currentQuestion.answer && !optionIsCorrect;
                     return (
                       <button
                         key={option.key}
@@ -887,7 +1100,13 @@ function CourseQuiz({ course }) {
                       </button>
                     );
                   })}
-                </div>
+                </div>}
+                {(answers[currentIndex] || isReview) && !currentQuestion.answer && (
+                  <p className="question-note">Tự đối chiếu{currentQuestion.reference && !(currentQuestion.type === "matching" && !currentQuestion.choices) ? ` – ${currentQuestion.reference}` : ""}. Câu này không tính điểm.</p>
+                )}
+                {(answers[currentIndex] || isReview) && currentQuestion.fields && currentQuestion.answer && (
+                  <p className="correct-answer answer-key">Đáp án {formatCorrectAnswers(currentQuestion)}</p>
+                )}
                 {(answers[currentIndex] || (isReview && currentQuestion.suggestedAnswer)) &&
                   (currentQuestion.explanation || currentQuestion.suggestedAnswer) && (
                     <details key={currentQuestion.id} className="explain" open>
@@ -940,14 +1159,8 @@ function CourseQuiz({ course }) {
             <section className="panel review">
               <h2>Tổng kết bài làm</h2>
               {(() => {
-                const correctCount = quizQuestions.filter(
-                  (item, index) => isCorrectAnswer(item, answers[index]),
-                ).length;
-                const wrongCount = answeredCount - correctCount;
-                const score = (
-                  (correctCount / quizQuestions.length) *
-                  10
-                ).toFixed(1);
+                const { correctCount, wrongCount, unanswered, ungraded, score } =
+                  summarizeQuiz(quizQuestions, answers);
                 return (
                   <div className="review-summary">
                     <div className="summary-item correct">
@@ -961,13 +1174,19 @@ function CourseQuiz({ course }) {
                     <div className="summary-item">
                       <span className="summary-label">Chưa trả lời</span>
                       <span className="summary-value">
-                        {quizQuestions.length - answeredCount}
+                        {unanswered}
                       </span>
                     </div>
                     <div className="summary-item score">
                       <span className="summary-label">Điểm số</span>
-                      <span className="summary-value">{score}/10</span>
+                      <span className="summary-value">{score == null ? "—" : `${score}/10`}</span>
                     </div>
+                    {ungraded > 0 && (
+                      <div className="summary-item">
+                        <span className="summary-label">Tự đối chiếu</span>
+                        <span className="summary-value">{ungraded}</span>
+                      </div>
+                    )}
                   </div>
                 );
               })()}
@@ -995,48 +1214,15 @@ function CourseQuiz({ course }) {
                 </button>
               </div>
               <div className="review-grid">
-                {quizQuestions.map((item, index) => {
-                  const selectedAnswer = answers[index];
-                  const isCorrect = isCorrectAnswer(item, selectedAnswer);
-
-                  // Filter logic
-                  if (reviewFilter === "correct" && !isCorrect) return null;
-                  if (reviewFilter === "wrong" && isCorrect) return null;
-
-                  const selectedOption = item.options.find(
-                    (opt) => opt.key === selectedAnswer,
-                  );
-                  return (
-                    <div
-                      key={`${item.id}-review`}
-                      className={`review-item ${isCorrect ? "review-correct" : "review-wrong"}`}
-                    >
-                      <p className="review-index">Câu {index + 1}</p>
-                      <div className="review-question">
-                        {renderQuestionContent(item.question)}
-                      </div>
-                      <p
-                        className={`review-answer ${isCorrect ? "correct" : "wrong"}`}
-                      >
-                        Bạn chọn:{" "}
-                        {selectedAnswer
-                          ? `${selectedAnswer.toUpperCase()}. ${selectedOption?.text || ""}`
-                          : "Chưa trả lời"}
-                      </p>
-                      {!isCorrect && (
-                        <p className="review-answer correct-answer">
-                          {item.suggestedAnswer ? "Đáp án gợi ý" : "Đáp án đúng"}{" "}
-                          {formatCorrectAnswers(item)}
-                        </p>
-                      )}
-                      {isCorrect && (
-                        <p className="review-answer correct-answer">
-                          ✓ Chính xác!
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
+                {quizQuestions.map((item, index) => (
+                  <ReviewQuestion
+                    key={item.id}
+                    question={item}
+                    index={index}
+                    response={answers[index]}
+                    filter={reviewFilter}
+                  />
+                ))}
               </div>
             </section>
           )}

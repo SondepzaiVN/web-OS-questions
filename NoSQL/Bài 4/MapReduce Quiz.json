@@ -69,7 +69,7 @@
       "d": "It combines the output of the reduce phase."
     },
     "answer": "a",
-    "explanation": "A is the intended choice. In Hadoop, shuffle transfers intermediate map outputs, while sort groups them by key. Shuffle and sort overlap."
+    "explanation": "In Hadoop, shuffle transfers intermediate map outputs, while sort groups them by key. The phases overlap, which is why the PDF associates sorting mapper output with shuffle."
   },
   {
     "id": 7,
@@ -81,7 +81,7 @@
       "d": "It is run before the reduce function."
     },
     "answer": "d",
-    "explanation": "The PDF marks D. Both C and D describe the optional combiner: it can aggregate mapper output after mapping and before reduction.",
+    "explanation": "A combiner can run after mapping and before reduction. The PDF selects the statement about running before reduction.",
     "additionalAnswers": [
       "c"
     ]
@@ -141,10 +141,10 @@
       "a": "MapReduce",
       "b": "HBase",
       "c": "Hive",
-      "d": "All of the above"
+      "d": "All other choices"
     },
     "answer": "d",
-    "explanation": "The PDF marks D, treating HBase and Hive as part of the Hadoop ecosystem. A is also valid because MapReduce is the only core Hadoop module listed.",
+    "explanation": "The PDF counts MapReduce, HBase, and Hive as part of the Hadoop ecosystem. MapReduce is also accepted because it is the only core Hadoop module listed.",
     "additionalAnswers": [
       "a"
     ]
@@ -219,7 +219,7 @@
       "d": "It is a real-time processing system."
     },
     "answer": "c",
-    "explanation": "C is the intended choice. Apache Pig provides a platform for large-scale data analysis. Its language for writing data flows is Pig Latin."
+    "explanation": "Apache Pig provides a platform for large-scale data analysis. Its language for writing data flows is Pig Latin, which is the distinction behind the intended answer."
   },
   {
     "id": 19,
@@ -255,7 +255,7 @@
       "d": "Limited scalability"
     },
     "answer": "a",
-    "explanation": "The PDF marks A. Spark supports low-latency stream processing, and fault tolerance is also a key feature. Spark can recover lost RDD partitions from their lineage.",
+    "explanation": "The PDF selects real-time processing. Fault tolerance is also a key feature: Spark can recover lost RDD partitions from their lineage.",
     "additionalAnswers": [
       "b"
     ]

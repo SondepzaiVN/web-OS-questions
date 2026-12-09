@@ -1,0 +1,708 @@
+[
+  {
+    "id": "ctu-word-365",
+    "question": "Tầng liên kết dữ liệu sử dụng những bộ phát hiện lỗi (Error- Detecting Codes) nào kiểm lỗi khung truyền dữ liệu?",
+    "options": {
+      "a": "Kiểm tra chẵn lẻ (Parity check)",
+      "b": "Kiểm tra thêm theo chiều dọc (Longitudinal reduncy check)",
+      "c": "Kiểm tra phần dư tuần hoàn (Cyclic redundancy check)",
+      "d": "Tất cả các đáp án đều đúng"
+    },
+    "answer": "d"
+  },
+  {
+    "id": "ctu-word-486",
+    "question": "Địa chỉ nào sau đây là địa chỉ broadcast của một mạng lớp B?",
+    "options": {
+      "a": "164.255.255.255",
+      "b": "164.16.7.255",
+      "c": "Tất cả phương án còn lại đều sai",
+      "d": "164.16.255.255"
+    },
+    "answer": null,
+    "reference": "Đề chưa nêu NetID. Cả 164.255.255.255 và 164.16.255.255 có thể là địa chỉ quảng bá của hai mạng /16 khác nhau."
+  },
+  {
+    "id": "ctu-word-985",
+    "question": "Địa chỉ mạng nào là địa chỉ riêng (private address) dùng trong các mạng nội bộ.",
+    "options": {
+      "a": "174.236.35.0",
+      "b": "211.39.87.0",
+      "c": "191.123.59.0",
+      "d": "192.168.10.0"
+    },
+    "answer": "d"
+  },
+  {
+    "id": "ctu-word-1137",
+    "question": "Từ một mạng lớp B /16, nếu chia subnet bằng mặt nạ 255.255.248.0 và tính cả subnet toàn 0 và toàn 1, có bao nhiêu mạng con?",
+    "options": {
+      "a": "48",
+      "b": "32",
+      "c": "248",
+      "d": "64"
+    },
+    "answer": "b",
+    "explanation": "Mặt nạ 255.255.248.0 là /21. Mượn 5 bit từ /16 nên có 2⁵ = 32 mạng con."
+  },
+  {
+    "id": "ctu-word-1576",
+    "question": "Cùng một giao thức LLC có thể có nhiều tùy chọn cho giao thức MAC khác nhau, đúng hay sai ?",
+    "options": {
+      "a": "Đúng",
+      "b": "Sai"
+    },
+    "answer": "a"
+  },
+  {
+    "id": "ctu-word-1592",
+    "question": "Trình duyệt web như Firefox, Google Chrome, ... thuộc thành nào của mạng máy tính ?",
+    "options": {
+      "a": "Mạng truy cập",
+      "b": "[Phương án còn lại bị khuất trong ảnh]"
+    },
+    "answer": null,
+    "reference": "Bản chép chỉ có một phần phương án."
+  },
+  {
+    "id": "ctu-word-1597",
+    "question": "Giao thức FTP sử dụng cổng nào để thiết lập nối kết điều khiển?",
+    "options": {
+      "a": "110",
+      "b": "25",
+      "c": "21",
+      "d": "20"
+    },
+    "answer": "c"
+  },
+  {
+    "id": "ctu-word-1603",
+    "question": "Nhiệm vụ nào không thuộc Tầng vận chuyển (Transport layer) ?",
+    "options": {
+      "a": "Định địa chỉ",
+      "b": "Định khung dữ liệu",
+      "c": "Điều khiển dòng/luồng",
+      "d": "Quản lý nối kết"
+    },
+    "answer": "b"
+  },
+  {
+    "id": "ctu-word-1609",
+    "question": "Trong mô hình peer to peer:",
+    "options": {
+      "a": "Các máy tính đều như nhau, các máy client sẽ gởi yêu cầu đến các máy server",
+      "b": "Các máy tính đều được gia nhập vào domain",
+      "c": "Các máy tính có vai trò ngang hàng nhau, máy tính vừa là server vừa là client",
+      "d": "Các máy tính có vai trò khác nhau, một máy tính là server, các máy tính khác là client"
+    },
+    "answer": "c"
+  },
+  {
+    "id": "ctu-word-1617",
+    "question": "Giao thức nào có thể tính được thời gian tối đa mà một máy trạm phải chờ để đến lượt mình sử dụng đường truyền ?",
+    "options": {
+      "a": "Token ring",
+      "b": "Aloha",
+      "c": "CSMA",
+      "d": "CSMA/CD"
+    },
+    "answer": "a"
+  },
+  {
+    "id": "ctu-word-1623",
+    "question": "Trong các từ sau đây, từ nào không dùng để chỉ hình trạng (topology) mạng?",
+    "options": {
+      "a": "Tuyến tính (Bus)",
+      "b": "Chuỗi (String)",
+      "c": "Vòng (Ring)",
+      "d": "Sao (Star)"
+    },
+    "answer": "b"
+  },
+  {
+    "id": "ctu-word-1629",
+    "question": "Trong kỹ thuật Piggyback, khi bên B cần gởi báo nhận cho bên A, bên B sẽ:",
+    "options": {
+      "a": "Gởi báo nhận và chờ một khoảng thời gian sau để gởi dữ liệu",
+      "b": "Luôn luôn gởi riêng báo nhận và dữ liệu trên hai chuyến khác nhau",
+      "c": "Cố gắng kết hợp gởi báo nhận và dữ liệu trên cùng một chuyến",
+      "d": "Gởi dữ liệu và chờ một khoảng thời gian sau để gởi báo nhận"
+    },
+    "answer": "c"
+  },
+  {
+    "id": "ctu-word-1635",
+    "question": "Hãy ghép đúng các định nghĩa với các mô tả.",
+    "type": "matching",
+    "fields": [
+      "Các cặp nối"
+    ],
+    "answer": null,
+    "reference": "Bản chép không có các định nghĩa và mô tả cần nối."
+  },
+  {
+    "id": "ctu-word-1639",
+    "question": "Phát biểu nào không đúng về phương pháp định khung sử dụng cờ bắt đầu và kết thúc cùng với bit độn?",
+    "options": {
+      "a": "Tổng số bit dữ liệu trong khung truyền đi có thể nhiều hơn số bit dữ liệu thực sự",
+      "b": "Sử dụng một chuỗi bits đặc biệt để đánh dấu điểm bắt đầu và kết thúc của khung",
+      "c": "Dùng kỹ thuật độn bit để loại bỏ sự xuất hiện của cờ trong dữ liệu truyền",
+      "d": "Sử dụng một bit đặc biệt để đánh dấu điểm bắt đầu và kết thúc của khung"
+    },
+    "answer": "d"
+  },
+  {
+    "id": "ctu-word-1645",
+    "question": "Trong cơ sở dữ liệu DNS, MX record cho biết:",
+    "options": {
+      "a": "Name server của miền",
+      "b": "Bí danh của một tên miền",
+      "c": "Mail server của miền",
+      "d": "Địa chỉ IP tương ứng với tên miền"
+    },
+    "answer": "c"
+  },
+  {
+    "id": "ctu-word-1653",
+    "question": "Trong các chức năng sau, chức năng nào nằm ngoài nhóm chức năng cơ bản của tầng con Ethernet MAC?",
+    "options": {
+      "a": "Điều khiển luồng",
+      "b": "Điều khiển truy cập đường truyền",
+      "c": "Định khung",
+      "d": "Kiểm tra lỗi"
+    },
+    "answer": "a",
+    "explanation": "Các chức năng MAC cơ bản gồm định khung, kiểm tra lỗi và quản lý truy cập đường truyền. Ethernet song công có thể hỗ trợ điều khiển luồng thông qua MAC Control PAUSE."
+  },
+  {
+    "id": "ctu-word-1659",
+    "question": "Thành phần nào thuộc Đường trục mạng (Network Core) ?",
+    "options": {
+      "a": "Đường dial qua mạng điện thoại",
+      "b": "Đường truyền ADSL",
+      "c": "Mạng cục bộ",
+      "d": "Router"
+    },
+    "answer": "d"
+  },
+  {
+    "id": "ctu-word-1672",
+    "question": "Trong kiến trúc phần mềm của mạng, khái niệm Dịch vụ (Service) được dùng để làm gì ?",
+    "options": {
+      "a": "Mô tả cách mà một khách hàng có thể sử dụng được một dịch vụ mạng và các dịch vụ có thể được truy cập đến",
+      "b": "Mô tả cách thức hai thành phần giao tiếp trao đổi thông tin với nhau",
+      "c": "Mô tả những gì mà một thành phần mạng máy tính cung cấp cho các thành phần khác muốn giao tiếp với nó.",
+      "d": "Trong kiến trúc phần mềm của mạng không có khái niệm “Dịch vụ”"
+    },
+    "answer": "c"
+  },
+  {
+    "id": "ctu-word-1678",
+    "question": "Tất cả các máy tính phải cài đặt tầng vận chuyển ?",
+    "options": {
+      "a": "True",
+      "b": "False"
+    },
+    "answer": null,
+    "reference": "Bản Word chọn Sai. Câu hỏi chưa nói rõ máy tính đang đóng vai trò hệ thống đầu cuối dùng dịch vụ giao vận hay chỉ xử lý ở tầng thấp hơn."
+  },
+  {
+    "id": "ctu-word-1682",
+    "question": "Một nhánh mạng trên Internet có Subnetmask 255.255.255.224 có tối đa bao nhiêu host?",
+    "options": {
+      "a": "Tất cả đều sai",
+      "b": "29",
+      "c": "255",
+      "d": "31"
+    },
+    "answer": "a",
+    "explanation": "Mặt nạ 255.255.255.224 là /27, còn 5 bit cho host. Trừ địa chỉ mạng và broadcast, còn 2⁵ − 2 = 30 host. Số 30 không xuất hiện trong các phương án còn lại."
+  },
+  {
+    "id": "ctu-word-1699",
+    "question": "Xét trao đổi giữa bên gởi A và bên nhận B, theo bạn bằng cách nào để chắc chắn rằng khung do A gởi cho B, B đã nhận được?",
+    "options": {
+      "a": "Sử dụng sự quá hạn (time-out)",
+      "b": "Sử dụng bộ đếm thời gian (timer)",
+      "c": "Sử dụng khung báo nhận (acknowledgement)",
+      "d": "Gán số thứ tự cho khung"
+    },
+    "answer": "c"
+  },
+  {
+    "id": "ctu-word-1713",
+    "question": "Trong giao thức TCP, nếu bên nhận đã nhận tốt dữ liệu thì:",
+    "options": {
+      "a": "Bên nhận chỉ gởi lại Advertised Window (lượng buffer còn trống của bên nhận)",
+      "b": "Bên nhận không gởi lại báo nhận",
+      "c": "Bên nhận sẽ gởi lại báo nhận và Advertised Window (Window Size)",
+      "d": "Bên nhận chỉ gởi lại báo nhận"
+    },
+    "answer": "c"
+  },
+  {
+    "id": "ctu-word-1719",
+    "question": "Trong giao thức cửa sổ trượt (tầng 2), bên nhận có cửa sổ nhận (receiving window) gồm các số thứ tự 4, 5, 6, 7 (như hình), nếu khung số 2 đến [phần cuối bị khuất]",
+    "images": [
+      "networks/ctu-word/image2.png"
+    ],
+    "options": {
+      "a": "Bên nhận sẽ di chuyển cửa sau lên một bước",
+      "b": "Bên nhận sẽ di chuyển cửa trước lên một bước",
+      "c": "Bên nhận sẽ xóa khung này đi",
+      "d": "Bên nhận vẫn nhận khung này và gởi lên tầng mạng"
+    },
+    "answer": null,
+    "reference": "Bản chép thiếu cuối câu. Tài liệu chọn phương án loại bỏ khung ngoài cửa sổ nhận."
+  },
+  {
+    "id": "ctu-word-1726",
+    "question": "Thành phần nào không thuộc Mạng truy cập (Access Network) ?",
+    "options": {
+      "a": "Router",
+      "b": "Đường dial qua mạng điện thoại",
+      "c": "Đường truyền ADSL",
+      "d": "Mạng cục bộ"
+    },
+    "answer": null,
+    "reference": "Bản Word chọn Router. Router có thể nằm ở lõi mạng hoặc tại mạng truy cập, tùy vai trò và sơ đồ của bài."
+  },
+  {
+    "id": "ctu-word-1733",
+    "question": "Trong các giao thức tầng vận chuyển được liệt kê, giao thức nào không bảo đảm chuyển dữ liệu đến đích?",
+    "options": {
+      "a": "UDP",
+      "b": "TCP",
+      "c": "ARP",
+      "d": "RARP"
+    },
+    "answer": "a"
+  },
+  {
+    "id": "ctu-word-1750",
+    "question": "Giao thức cửa sổ trượt dùng 3 bit để đánh số khung. Cửa sổ gửi có kích thước 4. Bên gửi đã gửi các khung 2, 3, 4 và vẫn đang chờ báo nhận cho cả ba. Khung mới tiếp theo bên gửi được phép gửi có số thứ tự bao nhiêu?",
+    "type": "input",
+    "fields": [
+      "Đáp án của bạn"
+    ],
+    "answer": [
+      "5"
+    ],
+    "explanation": "Các khung 2, 3, 4, 5 nằm trong cửa sổ gửi hiện tại. Ba khung đầu đã được gửi, nên vị trí còn trống dành cho khung số 5."
+  },
+  {
+    "id": "ctu-word-1776",
+    "question": "Một kênh truyền cho các tần số từ 500 Hz đến 3500 Hz đi qua. Băng thông của kênh là bao nhiêu Hz? Chỉ nhập số.",
+    "type": "input",
+    "fields": [
+      "Đáp án của bạn"
+    ],
+    "answer": [
+      "3000"
+    ],
+    "explanation": "Băng thông bằng hiệu giữa tần số cao nhất và thấp nhất, 3500 − 500 = 3000 Hz."
+  },
+  {
+    "id": "ctu-word-1789",
+    "question": "Thong tin được truyền đi cùng với dữ liệu dé cung cấp thông tin về dif liệu được truyền đi này thì được tham khảo đến với tên là gi?",
+    "options": {
+      "a": "Character provider",
+      "b": "Protocol Header",
+      "c": "Protocol translator",
+      "d": "Protocol stack"
+    },
+    "answer": "b"
+  },
+  {
+    "id": "ctu-word-1796",
+    "question": "Phát biểu nào không đúng về Dịch vụ định hướng nối kết cung cấp bởi tầng mang ?",
+    "options": {
+      "a": "Có thể thực hiện việc đảm bảo chất lượng dịch vụ một cách dễ dàng nếu có đủ tài nguyên",
+      "b": "Thông tin trong một cuộc giao tiếp đi đến nơi theo những đường khác nhau",
+      "c": "Cần phải thiết lập một nối kết ảo giữa bên gởi và bên nhận",
+      "d": "Mỗi gói tin phải chứa một số hiệu nhận dạng mạch ảo mà nó thuộc về"
+    },
+    "answer": "b"
+  },
+  {
+    "id": "ctu-word-1803",
+    "question": "Giao thức TCP va UDP sử dụng phương pháp đánh địa chỉ nào dé xác định duy nhất một quá trình giao tiếp ?",
+    "options": {
+      "a": "Sử dụng cả địa chỉ IP và cổng",
+      "c": "Sử dụng địa chỉ MAC",
+      "d": "Sử dụng địa chỉ IP"
+    },
+    "answer": null,
+    "reference": "Tài liệu đánh dấu cổng. Với một đầu cuối truyền thông, cần phân biệt số cổng và địa chỉ socket."
+  },
+  {
+    "id": "ctu-word-1809",
+    "question": "Tất cả các router phải cài đặt tầng vận chuyển ? Hãy chọn một:",
+    "options": {
+      "a": "Đúng",
+      "b": "Sai"
+    },
+    "answer": "b",
+    "explanation": "Sai"
+  },
+  {
+    "id": "ctu-word-1823",
+    "question": "Địa chỉ IP 123.5.6.7 có thuộc tính nào sau đây?",
+    "options": {
+      "a": "Là địa chỉ dành cho mạng cục bộ không thuộc Internet",
+      "b": "Là mặt nạ mạng",
+      "c": "Là địa chỉ quảng bá",
+      "d": "Là địa chỉ IP lớp B",
+      "e": "Là địa chỉ IP lớp A",
+      "f": "Là địa chỉ IP lớp C",
+      "g": "Là địa chỉ mạng"
+    },
+    "answer": "e",
+    "explanation": "IP lớp A"
+  },
+  {
+    "id": "ctu-word-1834",
+    "question": "Trong cơ sở dữ liệu DNS, kiểu mẫu tin nào được dùng để chỉ một máy tính?",
+    "options": {
+      "a": "CNAME",
+      "b": "NS",
+      "c": "MX"
+    },
+    "answer": null,
+    "reference": "Đáp án NS được đánh dấu trong nguồn. Bản chép thiếu phương án và cách hỏi có thể chỉ bản ghi A."
+  },
+  {
+    "id": "ctu-word-1841",
+    "question": "\"Trong cơ sở dữ liệu của dich vụ DNS, mẫu tin kiéu nao (Type) được dùng dé chi bí danh của một tên nào đó ?",
+    "options": {
+      "a": "CNAME",
+      "b": "MX",
+      "c": "NS",
+      "d": "A"
+    },
+    "answer": "a",
+    "explanation": "CNAME"
+  },
+  {
+    "id": "ctu-word-1854",
+    "question": "Bang cách nào để bên gởi KHÔNG rơi vào tình trạng chờ đợi vĩnh viễn khung hồi báo từ bên nhận ?",
+    "options": {
+      "a": "Sử dụng bộ đếm thời gian (timer) kết hợp với sự quá hạn (time-out)",
+      "b": "Gán số thứ tự cho khung",
+      "c": "Sử dụng Khung báo nhận (acknowledgement)",
+      "d": "Một phương pháp khác."
+    },
+    "answer": "a",
+    "explanation": "Sử dụng bộ đếm thời gian kết hợp quá hạn"
+  },
+  {
+    "id": "ctu-word-1891",
+    "question": "Trong kiến trúc phần mềm của mạng, khái niệm giao diện (interface) được dùng để làm gì?",
+    "options": {
+      "a": "Mô tả cách sử dụng dịch vụ",
+      "b": "Mô tả cách thức truy cập vào một dịch vụ",
+      "c": "Mô tả những gì máy chủ có thể cung cấp cho máy khách",
+      "d": "Mô tả cách hai thành phần giao tiếp trao đổi thông tin"
+    },
+    "answer": null,
+    "reference": "Bản chép chấm “mô tả cách thức truy cập vào một dịch vụ”. Phương án mô tả cách sử dụng dịch vụ có nghĩa gần nhau."
+  },
+  {
+    "id": "ctu-word-1898",
+    "question": "Cho mạng lớp B 172.18.0.0/16. Cần ít nhất 100 mạng con có cùng kích thước. Hãy nhập mặt nạ mạng con khi mượn ít bit nhất từ phần host.",
+    "type": "input",
+    "fields": [
+      "Đáp án của bạn"
+    ],
+    "answer": [
+      "255.255.254.0"
+    ],
+    "explanation": "6 bit chỉ cho 64 mạng con. Mượn 7 bit được 128 mạng con và cho tiền tố /23, tức 255.255.254.0."
+  },
+  {
+    "id": "ctu-word-1911",
+    "question": "Cho biết tên gọi của phương pháp mã hóa đường truyền của hình dưới đây là gì ?",
+    "images": [
+      "networks/ctu-word/image4.png"
+    ],
+    "options": {
+      "a": "Biến điệu pha",
+      "b": "Biến điệu biên độ",
+      "c": "Biến điệu tần số",
+      "d": "Biến điệu sin"
+    },
+    "answer": "b",
+    "explanation": "Biên độ của sóng mang đổi giữa hai mức, còn khoảng cách giữa các chu kỳ gần như không đổi. Đây là biến điệu biên độ."
+  },
+  {
+    "id": "ctu-word-1918",
+    "question": "Trên một router có thể cài đặt nhiều loại tầng liên kết dữ liệu ?",
+    "options": {
+      "a": "Đúng",
+      "b": "Sai"
+    },
+    "answer": "a"
+  },
+  {
+    "id": "ctu-word-1931",
+    "question": "CSMA/CD thuộc loại giao thức điều khiến truy cập đường truyền gì ?",
+    "options": {
+      "a": "Phương pháp truy cập ngẫu nhiên",
+      "b": "Phương pháp chia kênh",
+      "c": "Phương pháp phân lượt truy cập",
+      "d": "Phương pháp mạng LAN"
+    },
+    "answer": "a",
+    "explanation": "Phương pháp truy cập ngẫu nhiên"
+  },
+  {
+    "id": "ctu-word-1939",
+    "question": "LAN là từ viết tắt của cụm từ nào ?",
+    "type": "input",
+    "fields": [
+      "Đáp án của bạn"
+    ],
+    "answer": [
+      "Local Area Network"
+    ]
+  },
+  {
+    "id": "ctu-word-1943",
+    "question": "Phát biểu nào đúng về địa chỉ mạng (Network Address)?",
+    "options": {
+      "a": "Là một phần của địa chỉ IP, trong đó lớp A dùng 1 byte, lớp B dùng 2 byte và lớp C dùng 3 byte.",
+      "b": "Là địa chỉ có tất cả bit phần nhận dạng máy tính bằng 1, dùng để chỉ tất cả máy tính trong mạng.",
+      "c": "Là địa chỉ có tất cả bit phần nhận dạng mạng bằng 1 và tất cả bit phần nhận dạng máy tính bằng 0.",
+      "d": "Là địa chỉ có tất cả bit phần nhận dạng máy tính bằng 0, dùng để xác định mạng."
+    },
+    "answer": "d"
+  },
+  {
+    "id": "ctu-word-2176",
+    "question": "Ghép các thành phần trong cấu trúc mạng máy tính với mô tả tương ứng.",
+    "type": "matching",
+    "fields": [
+      "Môi trường truyền dẫn (physical media)",
+      "Lõi của mạng (network core)",
+      "Rìa của mạng (network edge)"
+    ],
+    "choices": [
+      "là các kênh truyền tải thông tin hữu tuyến hoặc vô tuyến",
+      "là các “máy chủ/trạm làm việc” và các ứng dụng mạng",
+      "là hệ thống các bộ chọn đường và kết nối tốc độ cao"
+    ],
+    "answer": [
+      "là các kênh truyền tải thông tin hữu tuyến hoặc vô tuyến",
+      "là hệ thống các bộ chọn đường và kết nối tốc độ cao",
+      "là các “máy chủ/trạm làm việc” và các ứng dụng mạng"
+    ]
+  },
+  {
+    "id": "ctu-word-2383",
+    "question": "Trong phương pháp định khung dùng cờ 01111110 và các bit độn, với đoạn dữ liệu gốc 11001111111001110001111111000000, chuỗi dữ liệu sau khi chèn bit độn là gì?",
+    "options": {
+      "a": "1100111111110011100011111111000000",
+      "b": "1100111111010011100011111101000000",
+      "c": "1100111110110011100011111011000000",
+      "d": "1100111111100011100011111110000000"
+    },
+    "answer": "c",
+    "explanation": "Chèn bit 0 sau mỗi nhóm 5 bit 1 liên tiếp. Chuỗi trong đề cần hai bit độn, cho kết quả 1100111110110011100011111011000000."
+  },
+  {
+    "id": "ctu-word-2599",
+    "question": "Trong phương pháp CDMA, hai người dung A va B có mã tương ứng là 11101000 va 101110111, néu người dùng A gởi đi bit 0 và người dung B gởi đi bít 1, thì tín hiệu tổng trên kênh truyền sẽ là?",
+    "options": {
+      "a": "2020220d",
+      "b": "0-2020022",
+      "c": "020-20022",
+      "d": "20202-202"
+    },
+    "answer": null,
+    "reference": "Hai chuỗi mã có độ dài khác nhau trong bản chép."
+  },
+  {
+    "id": "ctu-word-3322",
+    "question": "Hãy cho biết tên gọi của hình trạng mạng (topology) sau là gì?",
+    "images": [
+      "networks/ctu-word/image8.png"
+    ],
+    "options": {
+      "a": "Tree (cây)",
+      "b": "Start (sao)",
+      "c": "Bus (tuyến tính)",
+      "d": "Ring (vòng)"
+    },
+    "answer": "c",
+    "explanation": "Các máy nối vào đường trục chung. Repeater nối hai đoạn của đường trục, nên sơ đồ có dạng bus."
+  },
+  {
+    "id": "ctu-word-3352",
+    "question": "Trong giao thức HDLC, người ta định nghĩa bao nhiêu cấu hình đường kết nối?",
+    "options": {
+      "a": "2",
+      "b": "3",
+      "c": "5",
+      "d": "4"
+    },
+    "answer": "a"
+  },
+  {
+    "id": "ctu-word-3379",
+    "question": "\"Theo nguyên tắc phân mạng con: (1) Phần nhận dạng máy tính của địa chỉ mạng ban đầu được giữ nguyên (2) Phần nhận dạng mạng của địa chỉ mạng ban đầu được chia thành 02 phần: phần nhận dạng mạng con và phần nhận dạng máy tính trong mạng con\", mệnh đề này là đúng hai sai?",
+    "options": {
+      "a": "Đúng",
+      "b": "Sai"
+    },
+    "answer": "b"
+  },
+  {
+    "id": "ctu-word-3454",
+    "question": "Một tệp 320.000 bit được truyền qua mạng chuyển mạch kênh. Mỗi liên kết có tốc độ 1,536 Mbit/s và dùng TDM với 12 khe bằng nhau trong mỗi khung. Kết nối A–B được cấp một khe và mất 500 ms để thiết lập. Bỏ qua trễ lan truyền, tổng thời gian là bao nhiêu?",
+    "options": {
+      "a": "3.5 giây",
+      "b": "2.5 giây",
+      "c": "3 giây",
+      "d": "2 giây"
+    },
+    "answer": "c",
+    "explanation": "Một khe chiếm 1/12 tốc độ liên kết, tức 128.000 bit/s. Thời gian truyền là 320.000 / 128.000 = 2,5 giây. Cộng 0,5 giây thiết lập được 3 giây."
+  },
+  {
+    "id": "ctu-word-3469",
+    "question": "Chọn mô tả đúng cho từng lợi ích của mạng máy tính.",
+    "type": "matching",
+    "fields": [
+      "Tăng cường tính bảo mật thông tin",
+      "Nâng cao độ tin cậy của hệ thống",
+      "Giảm chi phí đầu tư"
+    ],
+    "choices": [
+      "do các thiết bị phần cứng, phần mềm đắt tiền được chia sẻ và dùng chung",
+      "do chương trình & dữ liệu được đặt trên các máy chủ và thiết bị lưu trữ chuyên dụng với nhiều cơ chế đặc biệt để đảm bảo độ ổn định và bảo mật cao",
+      "Khi sử dụng mạng, có thể thực hiện một chương trình tại nhiều máy tính khác nhau, nhiều thiết bị có thể dùng chung. Điều này tăng độ tin cậy trong công việc vì khi có hỏng hóc xảy ra công việc vẫn [phần cuối bị cắt trong nguồn]."
+    ],
+    "answer": [
+      "do chương trình & dữ liệu được đặt trên các máy chủ và thiết bị lưu trữ chuyên dụng với nhiều cơ chế đặc biệt để đảm bảo độ ổn định và bảo mật cao",
+      "Khi sử dụng mạng, có thể thực hiện một chương trình tại nhiều máy tính khác nhau, nhiều thiết bị có thể dùng chung. Điều này tăng độ tin cậy trong công việc vì khi có hỏng hóc xảy ra công việc vẫn [phần cuối bị cắt trong nguồn].",
+      "do các thiết bị phần cứng, phần mềm đắt tiền được chia sẻ và dùng chung"
+    ]
+  },
+  {
+    "id": "ctu-word-3702",
+    "question": "Theo phân lớp địa chỉ IP, địa chỉ IP thuộc lớp C, luôn có 03 bit đầu tiên là?",
+    "options": {
+      "a": "101",
+      "b": "100",
+      "c": "111",
+      "d": "110"
+    },
+    "answer": "d"
+  },
+  {
+    "id": "ctu-word-4104",
+    "question": "Các máy trạm có địa chỉ từ 192.168.0.2/24 đến 192.168.0.40/24. Trong các phương án, địa chỉ nào có thể dùng cho cổng mặc định trong cùng mạng con?",
+    "options": {
+      "a": "192.168.0.1",
+      "b": "192.168.2.1",
+      "c": "192.168.1.2",
+      "d": "192.167.0.2"
+    },
+    "answer": "a",
+    "explanation": "192.168.0.1 là địa chỉ host cùng mạng 192.168.0.0/24. Địa chỉ này dùng được nếu đã cấu hình trên giao diện router nối vào LAN."
+  },
+  {
+    "id": "ctu-word-4116",
+    "question": "Hãy cho biết cổng mặc định của giao thức HTTP trên mạng Internet là bao nhiêu?",
+    "options": {
+      "a": "21",
+      "b": "80",
+      "c": "23",
+      "d": "25"
+    },
+    "answer": "b"
+  },
+  {
+    "id": "ctu-word-4122",
+    "question": "Trong kịch bản trao đổi dữ liệu hai chiều dùng giao thức HDLC như hình sau đây. Hãy cho biết các giá trị X, Y trong khung mà bên B sẽ gởi là gì? Với X là số thứ tự của khung gởi, Y là số thứ tự của khung đang chờ nhận.",
+    "images": [
+      "networks/ctu-word/image14.png"
+    ],
+    "options": {
+      "a": "X=1; Y=4",
+      "b": "X=3; Y=1",
+      "c": "X=1; Y=3",
+      "d": "X=2; Y=1"
+    },
+    "answer": "c",
+    "explanation": "B đã gửi khung số 0 nên khung tiếp theo có N(S) = 1. B đã nhận từ A các khung 0, 1, 2 nên đang chờ khung số 3, tức N(R) = 3."
+  },
+  {
+    "id": "ctu-word-4129",
+    "question": "Trong mạng máy tính dùng giao thức TCP/IP và Subnet Mask là 255.255.255.224, hãy xác định địa chỉ broadcast của mạng nếu biết rằng một máy tính trong mạng có địa chỉ 192.168.1.1",
+    "options": {
+      "a": "192.168.1.255",
+      "b": "192.168.1.31",
+      "c": "192.168.1.96",
+      "d": "192.168.1.15"
+    },
+    "answer": "b",
+    "explanation": "Mặt nạ /27 tạo các khối 32 địa chỉ. 192.168.1.1 thuộc khối 192.168.1.0–192.168.1.31; địa chỉ cuối khối là broadcast."
+  },
+  {
+    "id": "ctu-word-4160",
+    "question": "Giao thức nào hoạt động ở tầng vận chuyển?",
+    "options": {
+      "a": "Giao thức IP",
+      "b": "Giao thức IP và TCP",
+      "c": "Giao thức IP và UDP",
+      "d": "Giao thức TCP và UDP"
+    },
+    "answer": "d"
+  },
+  {
+    "id": "ctu-word-4166",
+    "question": "Mục tiêu của phương pháp phân lượt truy cập đường truyền là:",
+    "options": {
+      "a": "Không để cho các gói tin bị trùng lắp",
+      "b": "Không để cho đụng độ xảy ra",
+      "c": "Không để cho LLC bị sai dữ liệu",
+      "d": "Tất cả đều đúng"
+    },
+    "answer": "b"
+  },
+  {
+    "id": "ctu-word-4172",
+    "question": "Trong một bảng chọn đường của router, trường “next hop” dùng để ám chỉ điều gì ?",
+    "options": {
+      "a": "Địa chỉ của router kế tiếp cần phải gởi thông tin đến để có thể đến được đích đến.",
+      "b": "Địa chỉ của router nối trực tiếp với đích đến",
+      "c": "Địa chỉ của máy tính nơi sẽ nhận gói tin.",
+      "d": "Địa chỉ của mạng đích nơi có máy nhận gói tin"
+    },
+    "answer": "a"
+  },
+  {
+    "id": "ctu-word-4184",
+    "question": "Mỗi card giao tiếp mạng được định vị bằng một địa chỉ vật lý bao nhiêu bits (chỉ nhập số) ?",
+    "type": "input",
+    "fields": [
+      "Đáp án của bạn"
+    ],
+    "answer": [
+      "48"
+    ]
+  },
+  {
+    "id": "ctu-word-4193",
+    "question": "Giao thức UDP là giao thức:",
+    "options": {
+      "a": "Có kết nối, truyền dữ liệu đáng tin cậy",
+      "b": "Không kết nối, không bảo đảm datagram tới đích",
+      "c": "Không kết nối, bảo đảm datagram tới đích đúng thứ tự",
+      "d": "Có kết nối, đảm bảo truyền nhanh"
+    },
+    "answer": "b",
+    "explanation": "UDP không thiết lập kết nối và không bảo đảm chuyển giao hoặc thứ tự. Checksum UDP là cơ chế phát hiện lỗi, khác với bảo đảm chuyển giao."
+  }
+]

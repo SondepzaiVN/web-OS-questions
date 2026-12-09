@@ -31,7 +31,7 @@
       "d": "All of the mentioned"
     },
     "answer": "a",
-    "explanation": "Sanfoundry grades A. Many non-relational databases allow flexible schemas. Option C is also misleading as a general statement because NewSQL typically retains the relational model and schemas."
+    "explanation": "Sanfoundry marks the claim that non-relational databases require predefined schemas as false. Many allow flexible schemas. NewSQL generally retains the relational model and schemas."
   },
   {
     "id": 4,
@@ -65,7 +65,7 @@
       "d": "all of the mentioned"
     },
     "answer": "a",
-    "explanation": "A is the intended answer in the PDF. NoSQL databases are often chosen for large volumes of unstructured or semi-structured data, and they can also store structured data."
+    "explanation": "The PDF expects unstructured data. NoSQL databases are often chosen for large volumes of unstructured or semi-structured data, and they can also store structured data."
   },
   {
     "id": 7,
@@ -74,7 +74,7 @@
       "a": "A document can include arrays and nested objects.",
       "b": "MongoDB provides official drivers for multiple programming languages.",
       "c": "NoSQL can offer better scaling and performance for suitable workloads.",
-      "d": "A, B, and C"
+      "d": "All other choices"
     },
     "answer": "d",
     "explanation": "Sanfoundry selects the combined option. Performance and scalability depend on the database and workload."

@@ -9,7 +9,7 @@
       "d": "NoSQL provides an alternative to SQL databases to store textual data."
     },
     "answer": "b",
-    "explanation": "The PDF marks C. NoSQL refers to a family of non-relational databases. B is the best of the listed choices because many NoSQL databases can store data without a predefined structure."
+    "explanation": "The PDF calls NoSQL a new data format, but NoSQL refers to a family of non-relational databases. The best listed answer is that many NoSQL systems can store data without a predefined structure."
   },
   {
     "id": 2,
@@ -18,7 +18,7 @@
       "a": "Higher Scalability",
       "b": "Cost Effecitve",
       "c": "Support flexible schema",
-      "d": "All of the above"
+      "d": "All other choices"
     },
     "answer": "d"
   },
@@ -29,7 +29,7 @@
       "a": "Document databases",
       "b": "Key-value stores",
       "c": "Graph & Column-oriented databases.",
-      "d": "All of the above"
+      "d": "All other choices"
     },
     "answer": "d"
   },
@@ -60,10 +60,10 @@
       "a": "NoSQL is a database is an enhanced form of RDBMS.",
       "b": "NoSQL is database that is built with enhancements to DBMS.",
       "c": "NoSQL is a database that is built on ways and means other than tables and columns.",
-      "d": "None of the Above"
+      "d": "None of the other choices"
     },
     "answer": "c",
-    "explanation": "C is the intended choice. NoSQL databases use data models outside the traditional relational model. Wide-column stores can still organize data in rows and columns."
+    "explanation": "NoSQL databases use data models outside the traditional relational model. Wide-column stores can still organize data in rows and columns."
   },
   {
     "id": 7,
@@ -95,10 +95,10 @@
       "a": "High availability",
       "b": "Low availability",
       "c": "Both High & Low availability",
-      "d": "None of above"
+      "d": "None of the other choices"
     },
     "answer": "a",
-    "explanation": "A is the intended choice. High availability is a common design goal. Availability and consistency guarantees depend on the particular database and its configuration."
+    "explanation": "High availability is a common design goal. Availability and consistency guarantees depend on the particular database and its configuration."
   },
   {
     "id": 10,
@@ -107,10 +107,10 @@
       "a": "structured",
       "b": "unstructured",
       "c": "semi-structured",
-      "d": "None of above"
+      "d": "None of the other choices"
     },
     "answer": "b",
-    "explanation": "B is the intended answer in the PDF. NoSQL databases are often used for unstructured and semi-structured data, and can also store structured data."
+    "explanation": "The PDF expects unstructured data. NoSQL databases are often used for unstructured and semi-structured data, and can also store structured data."
   },
   {
     "id": 11,
@@ -133,7 +133,7 @@
       "d": "Uses tables for storage"
     },
     "answer": "a",
-    "explanation": "A fits JSON-oriented document databases. Other NoSQL systems can use different formats, and MongoDB represents documents internally as BSON."
+    "explanation": "JSON fits JSON-oriented document databases. Other NoSQL systems can use different formats, and MongoDB represents documents internally as BSON."
   },
   {
     "id": 13,
@@ -142,7 +142,7 @@
       "a": "It's ACID-compliant.",
       "b": "It can easily store unstructured data. It's ACID-compliant.",
       "c": "It can enable development in the cloud",
-      "d": "None of above"
+      "d": "None of the other choices"
     },
     "answer": "a"
   },
@@ -164,7 +164,7 @@
       "a": "Big data",
       "b": "Real-time web applications",
       "c": "Both Big data & Real-time web applications",
-      "d": "None of the above"
+      "d": "None of the other choices"
     },
     "answer": "c"
   },
@@ -175,7 +175,7 @@
       "a": "Limited query capabilities",
       "b": "The learning curve is stiff for new developers",
       "c": "Doesn’t work as well with relational data",
-      "d": "All of the above"
+      "d": "All other choices"
     },
     "answer": "d"
   }

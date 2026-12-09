@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Local course materials
+/Mmt-ct112-on-tap/
+*.docx
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

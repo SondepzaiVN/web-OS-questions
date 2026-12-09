@@ -306,6 +306,80 @@ input[type="checkbox"] {
   margin: 10px 0 16px;
 }
 
+.question-images {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 12px;
+}
+
+.question-images img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.question-table {
+  overflow-x: auto;
+}
+
+.question-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.question-table th,
+.question-table td {
+  padding: 8px;
+  border: 1px solid var(--border-soft);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.answer-fields {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.answer-fields .question-table {
+  width: 100%;
+}
+
+.answer-fields .question-table table {
+  table-layout: fixed;
+}
+
+.answer-fields input,
+.answer-fields select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.answer-fields .match-field span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.match-field {
+  display: block;
+}
+
+.answer-key,
+.review-answer {
+  white-space: pre-line;
+}
+
 .question-main {
   margin: 0 0 12px;
   white-space: pre-line;
