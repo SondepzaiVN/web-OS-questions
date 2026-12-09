@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270">
+  <rect width="640" height="270" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="22" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1e293b">Mô hình vạch đường tĩnh 3 Router (Bài tập 1 – Tuần 8 CTU)</text>
+
+  <!-- Backbone Net 4 -->
+  <line x1="115" y1="115" x2="525" y2="115" stroke="#2563eb" stroke-width="4"/>
+  <rect x="235" y="42" width="170" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="320" y="58" text-anchor="middle" font-family="Consolas" font-size="12" font-weight="700" fill="#1d4ed8">Net 4: 192.168.4.0/24</text>
+
+  <!-- Vertical drops from backbone to routers -->
+  <line x1="115" y1="115" x2="115" y2="145" stroke="#2563eb" stroke-width="3"/>
+  <line x1="320" y1="115" x2="320" y2="145" stroke="#2563eb" stroke-width="3"/>
+  <line x1="525" y1="115" x2="525" y2="145" stroke="#2563eb" stroke-width="3"/>
+
+  <!-- Router R1 -->
+  <rect x="75" y="145" width="80" height="36" rx="18" fill="#1e40af"/>
+  <text x="115" y="168" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#fff">Router R1</text>
+  <text x="115" y="106" text-anchor="middle" font-family="Consolas" font-size="11.5" font-weight="700" fill="#1e40af">.4.1 (eth1)</text>
+  <line x1="115" y1="181" x2="115" y2="215" stroke="#475569" stroke-width="2.5"/>
+  <text x="150" y="202" font-family="Consolas" font-size="11" fill="#475569">.1.1</text>
+  <rect x="42" y="215" width="146" height="34" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="115" y="236" text-anchor="middle" font-family="Consolas" font-size="11.5" font-weight="700" fill="#166534">Net 1: 192.168.1.0/24</text>
+
+  <!-- Router R2 -->
+  <rect x="280" y="145" width="80" height="36" rx="18" fill="#dc2626"/>
+  <text x="320" y="168" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#fff">Router R2</text>
+  <text x="320" y="106" text-anchor="middle" font-family="Consolas" font-size="11.5" font-weight="800" fill="#dc2626">.4.2 (eth1)</text>
+  <line x1="320" y1="181" x2="320" y2="215" stroke="#475569" stroke-width="2.5"/>
+  <text x="355" y="202" font-family="Consolas" font-size="11" fill="#475569">.2.1</text>
+  <rect x="247" y="215" width="146" height="34" rx="7" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="320" y="236" text-anchor="middle" font-family="Consolas" font-size="11.5" font-weight="700" fill="#991b1b">Net 2: 192.168.2.0/24</text>
+
+  <!-- Router R3 -->
+  <rect x="485" y="145" width="80" height="36" rx="18" fill="#1e40af"/>
+  <text x="525" y="168" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#fff">Router R3</text>
+  <text x="525" y="106" text-anchor="middle" font-family="Consolas" font-size="11.5" font-weight="700" fill="#1e40af">.4.3 (eth1)</text>
+  <line x1="525" y1="181" x2="525" y2="215" stroke="#475569" stroke-width="2.5"/>
+  <text x="560" y="202" font-family="Consolas" font-size="11" fill="#475569">.3.1</text>
+  <rect x="452" y="215" width="146" height="34" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="525" y="236" text-anchor="middle" font-family="Consolas" font-size="11.5" font-weight="700" fill="#334155">Net 3: 192.168.3.0/24</text>
+</svg>

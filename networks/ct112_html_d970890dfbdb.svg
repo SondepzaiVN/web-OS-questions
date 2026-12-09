@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 378" width="480" height="378">
+<defs>
+  <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 Z" fill="#1e293b"/></marker>
+  <marker id="arrBlue" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L9,3.5 L0,7 Z" fill="#2563eb"/></marker>
+</defs>
+<rect width="480" height="378" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="240" y="24" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#475569">Kịch bản HDLC (Phía B gửi trước)</text>
+<rect x="61" y="34" width="48" height="24" rx="6" fill="#1e293b"/>
+<text x="85" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">A</text>
+<rect x="371" y="34" width="48" height="24" rx="6" fill="#2563eb"/>
+<text x="395" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">B</text>
+<line x1="85" y1="58" x2="85" y2="362" stroke="#334155" stroke-width="2.5"/>
+<line x1="395" y1="58" x2="395" y2="362" stroke="#2563eb" stroke-width="2.5"/>
+<text x="26" y="91" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#64748b">(1)</text>
+<line x1="393" y1="76" x2="89" y2="98" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+<text x="240" y="82" text-anchor="middle" transform="rotate(-4.0 240 82)" font-family="Consolas, Segoe UI, monospace" font-size="15"><tspan fill="#2563eb" font-weight="700">I</tspan>, <tspan fill="#2563eb" font-weight="700">0</tspan>, <tspan fill="#2563eb" font-weight="700">0</tspan></text>
+<text x="26" y="137" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#64748b">(2)</text>
+<line x1="393" y1="122" x2="89" y2="144" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+<text x="240" y="128" text-anchor="middle" transform="rotate(-4.0 240 128)" font-family="Consolas, Segoe UI, monospace" font-size="15"><tspan fill="#2563eb" font-weight="700">I</tspan>, <tspan fill="#2563eb" font-weight="700">1</tspan>, <tspan fill="#2563eb" font-weight="700">0</tspan></text>
+<text x="26" y="183" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#64748b">(3)</text>
+<line x1="87" y1="168" x2="391" y2="190" stroke="#1e293b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrB)"/>
+<text x="240" y="174" text-anchor="middle" transform="rotate(4.0 240 174)" font-family="Consolas, Segoe UI, monospace" font-size="15"><tspan fill="#1e293b" font-weight="700">RNR</tspan>, <tspan fill="#dc2626" font-weight="800">X</tspan></text>
+<text x="26" y="229" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#64748b">(4)</text>
+<line x1="87" y1="214" x2="391" y2="236" stroke="#1e293b" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrB)"/>
+<text x="240" y="220" text-anchor="middle" transform="rotate(4.0 240 220)" font-family="Consolas, Segoe UI, monospace" font-size="15"><tspan fill="#1e293b" font-weight="700">RR</tspan>, <tspan fill="#dc2626" font-weight="800">Y</tspan></text>
+<text x="26" y="275" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#64748b">(5)</text>
+<line x1="87" y1="260" x2="391" y2="282" stroke="#1e293b" stroke-width="2" marker-end="url(#arrB)"/>
+<text x="240" y="266" text-anchor="middle" transform="rotate(4.0 240 266)" font-family="Consolas, Segoe UI, monospace" font-size="15"><tspan fill="#1e293b" font-weight="700">I</tspan>, <tspan fill="#dc2626" font-weight="800">Z</tspan>, <tspan fill="#dc2626" font-weight="800">T</tspan></text>
+<text x="26" y="321" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#64748b">(6)</text>
+<line x1="393" y1="306" x2="89" y2="328" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+<text x="240" y="312" text-anchor="middle" transform="rotate(-4.0 240 312)" font-family="Consolas, Segoe UI, monospace" font-size="15"><tspan fill="#2563eb" font-weight="700">I</tspan>, <tspan fill="#dc2626" font-weight="800">U</tspan>, <tspan fill="#dc2626" font-weight="800">V</tspan></text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" width="680" height="310">
+<rect width="680" height="310" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="340" y="22" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1e293b">Sơ đồ mạng: Đếm số Broadcast Domain và Collision Domain</text>
+<line x1="340" y1="68" x2="170" y2="115" stroke="#1e293b" stroke-width="2.6"/>
+<line x1="340" y1="68" x2="510" y2="115" stroke="#1e293b" stroke-width="2.6"/>
+<rect x="292" y="38" width="96" height="36" rx="18" fill="#0f766e"/>
+<text x="340" y="61" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="800" fill="#fff">Router R1</text>
+<line x1="170" y1="145" x2="38" y2="205" stroke="#475569" stroke-width="1.8"/>
+<line x1="170" y1="145" x2="86" y2="205" stroke="#475569" stroke-width="1.8"/>
+<line x1="170" y1="145" x2="134" y2="205" stroke="#475569" stroke-width="1.8"/>
+<line x1="170" y1="145" x2="182" y2="205" stroke="#475569" stroke-width="1.8"/>
+<line x1="170" y1="145" x2="262" y2="195" stroke="#d97706" stroke-width="2.4"/>
+<line x1="262" y1="225" x2="224" y2="268" stroke="#d97706" stroke-width="1.8"/>
+<line x1="262" y1="225" x2="262" y2="268" stroke="#d97706" stroke-width="1.8"/>
+<line x1="262" y1="225" x2="300" y2="268" stroke="#d97706" stroke-width="1.8"/>
+<rect x="124" y="112" width="92" height="34" rx="7" fill="#2563eb"/>
+<text x="170" y="134" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12.5" font-weight="800" fill="#fff">Switch S1</text>
+<rect x="20" y="205" width="36" height="26" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="38" y="222" text-anchor="middle" font-family="Consolas" font-size="10.5" font-weight="700" fill="#1e293b">PC1</text>
+<rect x="68" y="205" width="36" height="26" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="86" y="222" text-anchor="middle" font-family="Consolas" font-size="10.5" font-weight="700" fill="#1e293b">PC2</text>
+<rect x="116" y="205" width="36" height="26" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="134" y="222" text-anchor="middle" font-family="Consolas" font-size="10.5" font-weight="700" fill="#1e293b">PC3</text>
+<rect x="164" y="205" width="36" height="26" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="182" y="222" text-anchor="middle" font-family="Consolas" font-size="10.5" font-weight="700" fill="#1e293b">PC4</text>
+<rect x="228" y="195" width="68" height="30" rx="6" fill="#f59e0b"/>
+<text x="262" y="214" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="800" fill="#fff">Hub H1</text>
+<rect x="208" y="268" width="32" height="24" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="224" y="284" text-anchor="middle" font-family="Consolas" font-size="10" font-weight="700" fill="#92400e">PC5</text>
+<rect x="246" y="268" width="32" height="24" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="262" y="284" text-anchor="middle" font-family="Consolas" font-size="10" font-weight="700" fill="#92400e">PC6</text>
+<rect x="284" y="268" width="32" height="24" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="300" y="284" text-anchor="middle" font-family="Consolas" font-size="10" font-weight="700" fill="#92400e">PC7</text>
+<line x1="510" y1="145" x2="498" y2="205" stroke="#475569" stroke-width="1.8"/>
+<line x1="510" y1="145" x2="546" y2="205" stroke="#475569" stroke-width="1.8"/>
+<line x1="510" y1="145" x2="594" y2="205" stroke="#475569" stroke-width="1.8"/>
+<line x1="510" y1="145" x2="642" y2="205" stroke="#475569" stroke-width="1.8"/>
+<line x1="510" y1="145" x2="418" y2="195" stroke="#d97706" stroke-width="2.4"/>
+<line x1="418" y1="225" x2="380" y2="268" stroke="#d97706" stroke-width="1.8"/>
+<line x1="418" y1="225" x2="418" y2="268" stroke="#d97706" stroke-width="1.8"/>
+<line x1="418" y1="225" x2="456" y2="268" stroke="#d97706" stroke-width="1.8"/>
+<rect x="464" y="112" width="92" height="34" rx="7" fill="#2563eb"/>
+<text x="510" y="134" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12.5" font-weight="800" fill="#fff">Switch S2</text>
+<rect x="480" y="205" width="36" height="26" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="498" y="222" text-anchor="middle" font-family="Consolas" font-size="10.5" font-weight="700" fill="#1e293b">PC1</text>
+<rect x="528" y="205" width="36" height="26" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="546" y="222" text-anchor="middle" font-family="Consolas" font-size="10.5" font-weight="700" fill="#1e293b">PC2</text>
+<rect x="576" y="205" width="36" height="26" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="594" y="222" text-anchor="middle" font-family="Consolas" font-size="10.5" font-weight="700" fill="#1e293b">PC3</text>
+<rect x="624" y="205" width="36" height="26" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="642" y="222" text-anchor="middle" font-family="Consolas" font-size="10.5" font-weight="700" fill="#1e293b">PC4</text>
+<rect x="384" y="195" width="68" height="30" rx="6" fill="#f59e0b"/>
+<text x="418" y="214" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="800" fill="#fff">Hub H2</text>
+<rect x="364" y="268" width="32" height="24" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="380" y="284" text-anchor="middle" font-family="Consolas" font-size="10" font-weight="700" fill="#92400e">PC5</text>
+<rect x="402" y="268" width="32" height="24" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="418" y="284" text-anchor="middle" font-family="Consolas" font-size="10" font-weight="700" fill="#92400e">PC6</text>
+<rect x="440" y="268" width="32" height="24" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="456" y="284" text-anchor="middle" font-family="Consolas" font-size="10" font-weight="700" fill="#92400e">PC7</text>
+</svg>
