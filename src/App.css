@@ -246,6 +246,12 @@ input[type="checkbox"] {
   align-items: center;
 }
 
+.quiz-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .meta-label {
   font-size: 12px;
   text-transform: uppercase;
@@ -1012,5 +1018,9 @@ input[type="checkbox"] {
 
   .panel {
     padding: 20px;
+  }
+
+  .quiz-header-actions button {
+    padding-inline: 16px;
   }
 }

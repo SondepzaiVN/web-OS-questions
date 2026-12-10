@@ -522,18 +522,6 @@
     "explanation": "Cả 2 cách đều là rút gọn hợp lệ: Cách A rút gọn bằng cách bỏ số 0 ở đầu nhóm (0F68 -> F68, 0000 -> 0); Cách B rút gọn triệt để hơn bằng cách gom toàn bộ 4 nhóm số 0 liên tiếp thành ::."
   },
   {
-    "id": "ct112-html-44",
-    "question": "RTT (Round Trip Time) là:",
-    "options": {
-      "a": "Thời gian để gửi một gói nhỏ đi từ client đến server và quay lại",
-      "b": "Thời gian để gửi một gói nhỏ đi từ client đến server",
-      "c": "Thời gian khởi tạo kết nối TCP",
-      "d": "Thời gian truyền file"
-    },
-    "answer": "a",
-    "explanation": "RTT là thời gian khứ hồi (Round-Trip Time) từ lúc bắt đầu gửi gói tin đến khi nhận được phản hồi trở về."
-  },
-  {
     "id": "ct112-html-45",
     "question": "Địa chỉ mạng NetID: 192.168.20.32/27 có dãy địa chỉ máy HostIDs sử dụng (khả dụng) tương ứng là:",
     "options": {
@@ -1137,66 +1125,6 @@
     "explanation": "Dải 127.0.0.0/8 (từ 127.0.0.1 đến 127.255.255.254) được dành riêng làm địa chỉ Loopback (máy tự kiểm tra chồng giao thức của chính nó)."
   },
   {
-    "id": "ct112-html-95",
-    "question": "Giao thức giao vận chạy phía trên IP mà không cần thiết lập kết nối trước khi truyền là:",
-    "options": {
-      "a": "TCP",
-      "b": "HTTP",
-      "c": "FTP",
-      "d": "UDP"
-    },
-    "answer": "d",
-    "explanation": "UDP (User Datagram Protocol) là giao thức tầng giao vận phi kết nối (connectionless), không thực hiện bắt tay 3 bước trước khi gửi dữ liệu."
-  },
-  {
-    "id": "ct112-html-96",
-    "question": "Địa chỉ được sử dụng trong tầng Transport, Network, Data Link của mô hình OSI lần lượt có thứ tự là?",
-    "options": {
-      "a": "Port, MAC, IP",
-      "b": "IP, MAC, Port",
-      "c": "IP, Port, MAC",
-      "d": "Port, IP, MAC"
-    },
-    "answer": "d",
-    "explanation": "Tầng Transport sử dụng Port (cổng dịch vụ), tầng Network sử dụng IP (địa chỉ logic), tầng Data Link sử dụng MAC (địa chỉ vật lý)."
-  },
-  {
-    "id": "ct112-html-97",
-    "question": "Giả sử thực thể TCP A cần gửi 1500 byte cho thực thể giao vận B. Gói thứ nhất chứa 1000 byte dữ liệu, trường Sequence Number của gói này là 100. Trường Sequence Number của gói thứ hai sẽ là:",
-    "options": {
-      "a": "1101",
-      "b": "501",
-      "c": "1100",
-      "d": "500"
-    },
-    "answer": "c",
-    "explanation": "Trong TCP, Sequence Number của gói kế tiếp = Sequence Number gói trước + số byte dữ liệu gói trước. Gói 1 có Seq = 100, chứa 1000 byte dữ liệu -> Seq gói 2 = 100 + 1000 = 1100."
-  },
-  {
-    "id": "ct112-html-98",
-    "question": "Khi nhận được một segment có cờ FIN, TCP sẽ gửi lại một gói tin phản hồi có cờ nào sau đây để xác nhận ngắt kết nối?",
-    "options": {
-      "a": "SYN",
-      "b": "ACK",
-      "c": "RST",
-      "d": "FIN"
-    },
-    "answer": "b",
-    "explanation": "Trong quá trình đóng kết nối TCP (4-way handshake), khi một bên gửi segment FIN thì bên nhận sẽ phản hồi lại gói ACK để xác nhận đã nhận yêu cầu đóng kết nối."
-  },
-  {
-    "id": "ct112-html-99",
-    "question": "CSMA/CD là viết tắt của:",
-    "options": {
-      "a": "Collision Sense Multiple Access/ Carrier Detection",
-      "b": "Carrier Sense Multiple Access/ Collision Detection",
-      "c": "Carrier Sense Multiple Access/ Collision Deterence",
-      "d": "Collision Sense Multiple Access/ Collision Detection"
-    },
-    "answer": "b",
-    "explanation": "CSMA/CD là Carrier Sense Multiple Access with Collision Detection (Đa truy cập nhận biết sóng mang có phát hiện xung đột), dùng trong Ethernet IEEE 802.3."
-  },
-  {
     "id": "ct112-html-100",
     "question": "Trang thiết bị mạng nào dùng để nối các mạng và kiểm soát được broadcast:",
     "options": {
@@ -1219,42 +1147,6 @@
     },
     "answer": "a",
     "explanation": "DHCP (UDP port 67/68), SNMP (UDP port 161/162), TFTP (UDP port 69), DNS (UDP port 53). Trong khi đó SMTP và FTP sử dụng TCP."
-  },
-  {
-    "id": "ct112-html-102",
-    "question": "TCP port mặc định được sử dụng cho FTP server có giá trị là bao nhiêu:",
-    "options": {
-      "a": "110 và 80",
-      "b": "8080 và 1080",
-      "c": "20 và 21",
-      "d": "80 và 8080"
-    },
-    "answer": "c",
-    "explanation": "FTP sử dụng 2 cổng TCP: Port 21 để điều khiển (FTP Control) và Port 20 để truyền dữ liệu (FTP Data)."
-  },
-  {
-    "id": "ct112-html-103",
-    "question": "Lệnh Tracert dùng để:",
-    "options": {
-      "a": "Biết trạng thái cấu hình TCP/IP của máy tính (cấu hình về các card mạng)",
-      "b": "Xác định đường đi của các gói tin từ nguồn đến đích (qua các nút mạng nào)",
-      "c": "Kiểm tra lỗi mạng",
-      "d": "Phân tích gói tin nhằm giải quyết một vấn đề cụ thể của mạng"
-    },
-    "answer": "b",
-    "explanation": "Lệnh tracert (trên Windows) hoặc traceroute (trên Linux) gửi các gói ICMP/UDP với TTL tăng dần từ 1 để liệt kê danh sách router trung gian trên đường đi từ nguồn đến đích."
-  },
-  {
-    "id": "ct112-html-104",
-    "question": "Các protocol TCP và UDP hoạt động ở tầng nào trong các tầng sau đây:",
-    "options": {
-      "a": "Application",
-      "b": "Network",
-      "c": "Transport",
-      "d": "Presentation"
-    },
-    "answer": "c",
-    "explanation": "TCP và UDP là hai giao thức cốt lõi hoạt động ở tầng giao vận (Transport Layer - Tầng 4 OSI)."
   },
   {
     "id": "ct112-html-105",
@@ -1341,30 +1233,6 @@
     "explanation": "TSAP (Điểm truy cập dịch vụ tầng giao vận) trong bộ giao thức TCP/IP chính là số hiệu cổng (Port Number), giúp phân biệt các ứng dụng/tiến trình khác nhau trên cùng một máy."
   },
   {
-    "id": "ct112-html-112",
-    "question": "RTT (Round Trip Time) là:",
-    "options": {
-      "a": "Thời gian khởi tạo kết nối TCP",
-      "b": "Thời gian để gửi một gói nhỏ đi từ client đến server",
-      "c": "Thời gian truyền file",
-      "d": "Thời gian để gửi một gói nhỏ đi từ client đến server và quay lại"
-    },
-    "answer": "d",
-    "explanation": "RTT (Thời gian khứ hồi) là khoảng thời gian cần thiết để một gói tin đi từ nguồn đến đích cộng với thời gian gói tin phản hồi quay trở lại nguồn."
-  },
-  {
-    "id": "ct112-html-113",
-    "question": "Chuẩn nào dưới đây đặc tả về chuẩn kiến trúc mạng cục bộ cho Ethernet, bao gồm các chuẩn tầng vật lý và tầng con MAC:",
-    "options": {
-      "a": "Token Ring",
-      "b": "IEEE 802.2",
-      "c": "IEEE 802.3",
-      "d": "Token Bus"
-    },
-    "answer": "c",
-    "explanation": "Chuẩn IEEE 802.3 định nghĩa Ethernet (tầng vật lý và tầng con MAC). IEEE 802.2 là tầng con LLC; IEEE 802.5 là Token Ring; IEEE 802.11 là Wi-Fi."
-  },
-  {
     "id": "ct112-html-114",
     "question": "Ứng dụng nào thuộc loại Client/Server:",
     "options": {
@@ -1416,18 +1284,6 @@
     "explanation": "Gói SYN tiêu tốn 1 số thứ tự ảo (1 phantom byte). Khi bên nhận nhận được gói SYN có Seq = 100, nó sẽ gửi lại gói SYNACK với trường Ack Number = Seq + 1 = 100 + 1 = 101."
   },
   {
-    "id": "ct112-html-118",
-    "question": "Trong cấu trúc header của TCP segment có 6 cờ là:",
-    "options": {
-      "a": "CON, SYN, FIN, RESET, PUSH, URG",
-      "b": "SYN, FIN, DAT, CON, URG, ACK",
-      "c": "DAT, FIN, RESET, PUSH, URG, ACK",
-      "d": "SYN, FIN, RESET, PUSH, URG, ACK"
-    },
-    "answer": "d",
-    "explanation": "6 cờ điều khiển chuẩn trong header TCP 20-byte là: URG (Urgent), ACK (Acknowledgment), PSH (Push), RST (Reset), SYN (Synchronize), FIN (Finish)."
-  },
-  {
     "id": "ct112-html-119",
     "question": "Ưu điểm của UDP so với TCP là gì?",
     "options": {
@@ -1476,18 +1332,6 @@
     "explanation": "Địa chỉ MAC gồm 48 bit (6 byte). 3 byte đầu (24 bit) là mã nhận diện nhà sản xuất OUI (Organizationally Unique Identifier) do tổ chức IEEE cấp."
   },
   {
-    "id": "ct112-html-123",
-    "question": "Trong mô hình TCP/IP, lớp Application sẽ ngầm định được hiểu là gồm các lớp nào của mô hình OSI?",
-    "options": {
-      "a": "Network, Data link, Physical",
-      "b": "Application, Presentation, Session",
-      "c": "Network, Data link, Transport",
-      "d": "Application, Transport, Network"
-    },
-    "answer": "b",
-    "explanation": "Tầng Application trong mô hình TCP/IP tích hợp toàn bộ chức năng của 3 tầng trên cùng trong mô hình OSI: Tầng Ứng dụng (Application), Tầng Trình diễn (Presentation) và Tầng Phiên (Session)."
-  },
-  {
     "id": "ct112-html-124",
     "question": "Trong cơ sở dữ liệu của DNS, kiểu mẫu tin nào cho phép khai báo name server của miền (domain)?",
     "options": {
@@ -1510,18 +1354,6 @@
     },
     "answer": "a",
     "explanation": "'Cần thiết lập cuộc gọi' là đặc trưng của mạng chuyển mạch kênh (circuit switching - ví dụ mạng điện thoại cố định). Mạng chuyển gói (packet switching) truyền dữ liệu không cần thiết lập kênh truyền cố định trước."
-  },
-  {
-    "id": "ct112-html-126",
-    "question": "Một máy chủ DHCP cần cấp phát tự động và đầy đủ các thông số nào sau đây cho các máy tính trong mạng?",
-    "options": {
-      "a": "Địa chỉ IP, Subnet Mask, Default Gateway, DNS Server",
-      "b": "Địa chỉ IP, Subnet Mask, DNS Server",
-      "c": "Địa chỉ IP, Subnet Mask, Default Gateway, địa chỉ mạng",
-      "d": "Địa chỉ IP, Subnet Mask, Default Gateway, địa chỉ quảng bá"
-    },
-    "answer": "a",
-    "explanation": "Để một máy trạm kết nối đầy đủ và truy cập ra ngoài Internet, DHCP cần cấp 4 thông số cơ bản: Địa chỉ IP của máy, Subnet Mask, Default Gateway (địa chỉ Router đi ra ngoài), và Địa chỉ DNS Server."
   },
   {
     "id": "ct112-html-127",
@@ -1551,18 +1383,6 @@
     ]
   },
   {
-    "id": "ct112-html-129",
-    "question": "Giao thức TCP có thể xử lý:",
-    "options": {
-      "a": "Tất cả các phương án",
-      "b": "Các gói tin bị trùng lặp",
-      "c": "Các gói tin không theo thứ tự",
-      "d": "Gói tin bị mất"
-    },
-    "answer": "a",
-    "explanation": "TCP là giao thức hướng nối kết tin cậy, sử dụng cơ chế Sequence number, ACK, bộ đệm sắp xếp lại thứ tự, loại bỏ gói trùng lặp (duplicate) và truyền lại khi timeout/mất gói."
-  },
-  {
     "id": "ct112-html-130",
     "question": "CSMA/CD là kiểu truy cập nào trong các kiểu sau đây:",
     "options": {
@@ -1587,18 +1407,6 @@
     "explanation": "ARP (Address Resolution Protocol) dùng để tìm địa chỉ MAC vật lý tương ứng với một địa chỉ logic IP đã biết trong mạng cục bộ."
   },
   {
-    "id": "ct112-html-132",
-    "question": "Khi thực thể TCP gửi một gói SYNACK segment với trường Acknowledgement Number = 100, điều này có nghĩa là:",
-    "options": {
-      "a": "Byte dữ liệu đầu tiên trong dòng dữ liệu sẽ gửi đi có số thứ tự là 100",
-      "b": "Gói dữ liệu nó gửi đi bắt đầu bằng byte thứ 100 trong dòng dữ liệu",
-      "c": "Nó hy vọng nhận được dữ liệu bắt đầu bằng byte có số thứ tự 100",
-      "d": "Nó sẽ gửi từ byte thứ 100"
-    },
-    "answer": "c",
-    "explanation": "Trong TCP, trường Acknowledgment Number luôn mang ý nghĩa báo nhận lũy tích: bên gửi xác nhận đã nhận đầy đủ các byte trước 100 và mong chờ nhận tiếp byte bắt đầu từ số 100."
-  },
-  {
     "id": "ct112-html-133",
     "question": "Giao thức nào KHÔNG được sử dụng trong hệ thống thư điện tử?",
     "options": {
@@ -1621,30 +1429,6 @@
     },
     "answer": "a",
     "explanation": "Thứ tự 4 tầng từ trên xuống dưới (cao đến thấp) trong mô hình TCP/IP là: Application (Tầng Ứng dụng) -> Transport (Tầng Giao vận) -> Internet (Tầng Mạng) -> Network Access (Tầng Truy nhập mạng)."
-  },
-  {
-    "id": "ct112-html-135",
-    "question": "Checksum trong gói dữ liệu UDP có độ dài:",
-    "options": {
-      "a": "64 bit",
-      "b": "128 bit",
-      "c": "16 bit",
-      "d": "32 bit"
-    },
-    "answer": "c",
-    "explanation": "Trường Checksum trong tiêu đề của cả UDP và TCP đều có kích thước cố định là 16 bit (2 bytes)."
-  },
-  {
-    "id": "ct112-html-136",
-    "question": "Địa chỉ nào dưới đây là địa chỉ tầng 2 (địa chỉ MAC):",
-    "options": {
-      "a": "00-00-12-34-FE-AA",
-      "b": "192.201.63.251",
-      "c": "19-22-01-63-25",
-      "d": "0000.1234.FEG"
-    },
-    "answer": "a",
-    "explanation": "Địa chỉ MAC gồm 48 bit (6 byte), viết dưới dạng 6 cặp số hexa cách nhau bởi dấu gạch ngang hoặc hai chấm, như 00-00-12-34-FE-AA. Các lựa chọn còn lại là một địa chỉ IPv4, một chuỗi 5 byte và một chuỗi có ký tự G ngoài hệ hexa."
   },
   {
     "id": "ct112-html-137",

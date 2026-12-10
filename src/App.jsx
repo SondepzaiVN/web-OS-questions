@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
 import discussionQuestions from "../NoSQL/Discussion.json";
 
@@ -49,6 +49,22 @@ const shuffle = (items) => {
   return list;
 };
 
+const shuffleWithNewOrder = (items, previousOrder, identity) => {
+  const ordered = shuffle(items);
+  if (
+    ordered.length > 1 && ordered.length === previousOrder?.length &&
+    ordered.every((item, index) => identity(item) === previousOrder[index])
+  ) {
+    [ordered[0], ordered[1]] = [ordered[1], ordered[0]];
+  }
+  return ordered;
+};
+
+const questionIdentity = (question) => question.id;
+const sourceQuestionId = (topic, question, index) => `${topic.id}-${question.id ?? index}`;
+const optionIdentity = (option) => option.originalKey ?? option.key;
+const questionAttemptId = (question, index) => question.attemptId ?? index;
+
 const formatTime = (seconds) => {
   const minutes = Math.floor(seconds / 60);
   const secs = seconds % 60;
@@ -87,30 +103,71 @@ const summarizeQuiz = (questions, responses) => {
   let correctCount = 0;
   let wrongCount = 0;
   let ungraded = 0;
+  let retryCount = 0;
   for (const [index, question] of questions.entries()) {
+    const response = responses[questionAttemptId(question, index)];
+    if (question.retry) retryCount += 1;
     if (!question.answer) ungraded += 1;
-    else if (isCorrectAnswer(question, responses[index])) correctCount += 1;
-    else if (responses[index]) wrongCount += 1;
+    else if (isCorrectAnswer(question, response)) correctCount += 1;
+    else if (response) wrongCount += 1;
   }
   const totalGraded = questions.length - ungraded;
   return {
-    correctCount, wrongCount, ungraded,
+    correctCount, wrongCount, ungraded, retryCount,
     unanswered: questions.length - Object.keys(responses).length,
     score: totalGraded ? ((correctCount / totalGraded) * 10).toFixed(1) : null,
   };
 };
 
 const mapAnswerKeys = (item, options) => {
-  const originalKey = (option) => option.originalKey ?? option.key;
   return {
     answer:
-      options.find((option) => originalKey(option) === item.answer)?.key ??
+      options.find((option) => optionIdentity(option) === item.answer)?.key ??
       item.answer,
     additionalAnswers: item.additionalAnswers &&
       options
-        .filter((option) => item.additionalAnswers.includes(originalKey(option)))
+        .filter((option) => item.additionalAnswers.includes(optionIdentity(option)))
         .map((option) => option.key),
   };
+};
+
+const shuffleAnswers = (question, previousOrder) => {
+  if (question.choices) {
+    return {
+      ...question,
+      choices: shuffleWithNewOrder(question.choices, previousOrder, (choice) => choice),
+    };
+  }
+  if (!question.options || question.fixedOptions) return question;
+
+  const labels = question.options.map((option) => option.key);
+  const ordered = shuffleWithNewOrder(question.options, previousOrder, optionIdentity);
+  const labelsByOldKey = Object.fromEntries(ordered.map((option, index) => [option.key, labels[index]]));
+  return {
+    ...question,
+    options: ordered.map((option, index) => ({ ...option, key: labels[index] })),
+    answer: labelsByOldKey[question.answer] ?? question.answer,
+    additionalAnswers: question.additionalAnswers?.map((key) => labelsByOldKey[key] ?? key),
+  };
+};
+
+const getAnswerOrder = (question) => question.options?.map(optionIdentity) ?? question.choices;
+
+const needsRetry = (question, response) =>
+  Boolean(question.answer && response && !isCorrectAnswer(question, response));
+
+const insertRetry = (questions, question, currentIndex, answers) => {
+  const positions = [questions.length];
+  for (let index = currentIndex + 1; index < questions.length; index += 1) {
+    if (!answers[questionAttemptId(questions[index], index)]) positions.push(index);
+  }
+  const position = positions[Math.floor(Math.random() * positions.length)];
+  const retry = {
+    ...shuffleAnswers(question, getAnswerOrder(question)),
+    attemptId: questions.length,
+    retry: true,
+  };
+  return [...questions.slice(0, position), retry, ...questions.slice(position)];
 };
 
 const buildTopics = (questionModules) => {
@@ -133,69 +190,82 @@ const buildTopics = (questionModules) => {
     .filter(Boolean);
 };
 
-const buildQuestionSet = (topics, desiredCount, previousOptionOrders) => {
+const getPriorityIds = (previousResult, topics) => {
+  const toReview = (previousResult?.questions ?? []).filter((question) =>
+    !question.retry && (!question.userAnswer || needsRetry(question, question.userAnswer)),
+  );
+  const ids = new Set(toReview.map(questionIdentity).filter(Boolean));
+  const legacyPrompts = new Set(toReview.filter((question) => !question.id).map((question) => question.question));
+  if (!legacyPrompts.size) return ids;
+
+  const matches = new Map();
+  for (const topic of topics) {
+    topic.questions.forEach((question, index) => {
+      const prompt = question.question;
+      if (legacyPrompts.has(prompt)) {
+        matches.set(prompt, matches.has(prompt) ? null : sourceQuestionId(topic, question, index));
+      }
+    });
+  }
+  for (const id of matches.values()) {
+    if (id) ids.add(id);
+  }
+  return ids;
+};
+
+const buildQuestionSet = (topics, desiredCount, previousOrder, priorityIds) => {
   if (!topics.length || desiredCount <= 0) {
     return [];
   }
 
-  const counts = topics.map(() => 0);
-  let remaining = desiredCount;
-  let madeProgress = true;
-
-  while (remaining > 0 && madeProgress) {
-    madeProgress = false;
-    for (let i = 0; i < topics.length && remaining > 0; i += 1) {
-      if (counts[i] < topics[i].questions.length) {
-        counts[i] += 1;
-        remaining -= 1;
-        madeProgress = true;
-      }
+  const priority = [];
+  const pools = shuffle(topics).map((topic) => {
+    const pool = [];
+    topic.questions.forEach((item, index) => {
+      const id = sourceQuestionId(topic, item, index);
+      const question = { ...item, id, chapter: topic.chapter, topic: topic.topic };
+      if (priorityIds.has(id)) priority.push(question);
+      else pool.push(question);
+    });
+    return shuffle(pool);
+  });
+  const prioritized = shuffleWithNewOrder(
+    priority,
+    previousOrder.questionOrder?.filter((id) => priorityIds.has(id)),
+    questionIdentity,
+  ).slice(0, desiredCount);
+  const picked = [];
+  const remaining = Math.min(
+    desiredCount - prioritized.length,
+    pools.reduce((total, pool) => total + pool.length, 0),
+  );
+  for (let position = 0; picked.length < remaining; position += 1) {
+    for (const pool of pools) {
+      if (pool[position]) picked.push(pool[position]);
+      if (picked.length === remaining) break;
     }
   }
 
-  const picked = topics.flatMap((topic, index) => {
-    const list = shuffle(topic.questions).slice(0, counts[index]);
-    return list.map((item, itemIndex) => {
-      const id = `${topic.id}-${item.id ?? itemIndex}`;
-      const question = { ...item, id, chapter: topic.chapter, topic: topic.topic };
-      if (!item.options) return question;
-      const labelOrder = Object.keys(item.options).sort();
-      const originalOptions = labelOrder.map((key) => ({
-        originalKey: key,
-        text: item.options[key],
-        image: item.optionImages?.[key],
-      }));
-      const shuffledOptions = item.fixedOptions ? originalOptions : shuffle(originalOptions);
-      const previousOrder = previousOptionOrders[id];
-      if (
-        !item.fixedOptions && shuffledOptions.length > 1 &&
-        shuffledOptions.length === previousOrder?.length &&
-        shuffledOptions.every(
-          (option, index) => option.originalKey === previousOrder[index],
-        )
-      ) {
-        [shuffledOptions[0], shuffledOptions[1]] = [
-          shuffledOptions[1], shuffledOptions[0],
-        ];
-      }
-      const options = shuffledOptions.map((option, index) => ({
-        ...option,
-        key: labelOrder[index],
-      }));
-      return {
-        ...question,
-        options,
-        ...mapAnswerKeys(item, options),
-      };
-    });
+  const rest = shuffleWithNewOrder(
+    picked,
+    previousOrder.questionOrder?.filter((id) => !priorityIds.has(id)),
+    questionIdentity,
+  );
+  return [...prioritized, ...rest].map((question, attemptId) => {
+    const options = question.options && Object.keys(question.options).sort().map((key) => ({
+      key,
+      originalKey: key,
+      text: question.options[key],
+      image: question.optionImages?.[key],
+    }));
+    return shuffleAnswers({ ...question, options, attemptId }, previousOrder.optionOrders[question.id]);
   });
-
-  return shuffle(picked);
 };
 
 const refreshQuizDraft = (draft, topics) => {
   if (
     !draft ||
+    draft.submitted ||
     draft.timeUp ||
     Object.keys(draft.answers ?? {}).length >= draft.quizQuestions.length
   ) {
@@ -204,7 +274,7 @@ const refreshQuizDraft = (draft, topics) => {
 
   const questionsById = new Map(
     topics.flatMap((topic) =>
-      topic.questions.map((item) => [`${topic.id}-${item.id}`, item]),
+      topic.questions.map((item, index) => [sourceQuestionId(topic, item, index), item]),
     ),
   );
   const quizQuestions = draft.quizQuestions.map((question) => {
@@ -225,6 +295,29 @@ const refreshQuizDraft = (draft, topics) => {
     };
   });
   return { ...draft, quizQuestions };
+};
+
+const restoreRetryQueue = (draft) => {
+  if (!draft || draft.retryEnabled) return draft;
+
+  const answers = draft.answers ?? {};
+  const initialSeconds = draft.quizQuestions.length * 60;
+  const remainingSeconds = Number(draft.remainingSeconds ?? initialSeconds);
+  const elapsedSeconds = Math.max(0, initialSeconds - remainingSeconds);
+  if (draft.timeUp || Object.keys(answers).length >= draft.quizQuestions.length) {
+    return { ...draft, elapsedSeconds };
+  }
+
+  const originalQuestions = draft.quizQuestions.map((question, attemptId) => ({
+    ...question,
+    attemptId,
+  }));
+  const currentIndex = clamp(Number(draft.currentIndex) || 0, 0, originalQuestions.length - 1);
+  const quizQuestions = originalQuestions.reduce((queue, question) => {
+    if (!needsRetry(question, answers[question.attemptId])) return queue;
+    return insertRetry(queue, question, currentIndex, answers);
+  }, originalQuestions);
+  return { ...draft, quizQuestions, elapsedSeconds };
 };
 
 const loadHistory = (key) => {
@@ -276,20 +369,23 @@ const clearQuizDraft = (key) => {
   }
 };
 
-const loadOptionOrders = (key) => {
+const loadQuizOrder = (key) => {
   try {
-    const orders = JSON.parse(localStorage.getItem(key));
-    return orders && typeof orders === "object" ? orders : {};
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved && typeof saved === "object") {
+      return { questionOrder: saved.questionOrder, optionOrders: saved.optionOrders ?? saved };
+    }
   } catch {
-    return {};
+    console.warn("Không thể đọc thứ tự bài trước");
   }
+  return { optionOrders: {} };
 };
 
-const saveOptionOrders = (key, orders) => {
+const saveQuizOrder = (key, order) => {
   try {
-    localStorage.setItem(key, JSON.stringify(orders));
+    localStorage.setItem(key, JSON.stringify(order));
   } catch {
-    console.warn("Không thể lưu thứ tự phương án");
+    console.warn("Không thể lưu thứ tự bài trước");
   }
 };
 
@@ -362,7 +458,7 @@ function AnswerFields({ question, response, disabled, onSubmit }) {
       <div className="answer-fields">
         <p className="question-note">{question.reference}</p>
         {!disabled && (
-          <button type="button" className="ghost" onClick={() => onSubmit(["Đã xem"])}>
+          <button type="button" className="ghost" onClick={() => onSubmit(["Đã xem"], Date.now())}>
             Đã xem
           </button>
         )}
@@ -392,7 +488,7 @@ function AnswerFields({ question, response, disabled, onSubmit }) {
     <form className="answer-fields" onSubmit={(event) => {
       event.preventDefault();
       if (!disabled && currentValues.every((value) => value.trim())) {
-        onSubmit(currentValues.map((value) => value.trim()));
+        onSubmit(currentValues.map((value) => value.trim()), Date.now());
       }
     }}>
       {question.type === "matching" ? (
@@ -425,7 +521,7 @@ function ReviewQuestion({ question, index, response, filter }) {
   const status = question.answer ? (correct ? "correct" : "wrong") : "ungraded";
   return (
     <div className={`review-item review-${status}`}>
-      <p className="review-index">Câu {index + 1}</p>
+      <p className="review-index">Câu {index + 1}{question.retry && " · Làm lại"}</p>
       <div className="review-question">
         {renderQuestionContent(question.question, question.images, question.table)}
       </div>
@@ -498,11 +594,11 @@ function App() {
 
 function CourseQuiz({ course }) {
   const optionOrderKey = `${course.draftKey}_previous_option_orders`;
-  const previousOptionOrdersRef = useRef(null);
+  const previousOrderRef = useRef(null);
   const topics = useMemo(() => buildTopics(course.questionModules), [course]);
   const [draft] = useState(() => {
     const saved = loadQuizDraft(course.draftKey);
-    return course.refreshDraft ? refreshQuizDraft(saved, topics) : saved;
+    return restoreRetryQueue(course.refreshDraft ? refreshQuizDraft(saved, topics) : saved);
   });
   const [selectedTopics, setSelectedTopics] = useState(() =>
     draft && Array.isArray(draft.selectedTopics) && draft.selectedTopics.length
@@ -519,14 +615,13 @@ function CourseQuiz({ course }) {
       : 30,
   );
   const [phase, setPhase] = useState(draft ? "quiz" : "setup");
-  const [quizQuestions, setQuizQuestions] = useState(draft?.quizQuestions ?? []);
-  const [answers, setAnswers] = useState(
-    draft?.answers && typeof draft.answers === "object" ? draft.answers : {},
-  );
-  const [remainingSeconds, setRemainingSeconds] = useState(() =>
-    Math.max(Number(draft?.remainingSeconds) || 0, 0),
-  );
+  const [{ quizQuestions, answers }, setQuiz] = useState(() => ({
+    quizQuestions: draft?.quizQuestions ?? [],
+    answers: draft?.answers ?? {},
+  }));
+  const [elapsedSeconds, setElapsedSeconds] = useState(Number(draft?.elapsedSeconds) || 0);
   const [timeUp, setTimeUp] = useState(Boolean(draft?.timeUp));
+  const [submitted, setSubmitted] = useState(Boolean(draft?.submitted));
   const [showReview, setShowReview] = useState(Boolean(draft?.showReview));
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(() =>
@@ -542,7 +637,6 @@ function CourseQuiz({ course }) {
   const [history, setHistory] = useState(() => loadHistory(course.historyKey));
   const [selectedHistoryItem, setSelectedHistoryItem] = useState(null);
   const hasSavedRef = useRef(false);
-  const answersRef = useRef(answers);
 
   const groupedTopics = useMemo(() => {
     return topics.reduce((acc, topic) => {
@@ -569,54 +663,52 @@ function CourseQuiz({ course }) {
   const allSelected = selectedTopics.length === topics.length;
   const lastIndex = Math.max(quizQuestions.length - 1, 0);
   const currentQuestion = quizQuestions[currentIndex];
-  const isReview = timeUp || allAnswered;
+  const currentResponse = currentQuestion && answers[questionAttemptId(currentQuestion, currentIndex)];
+  const isReview = timeUp || submitted || allAnswered;
+  const unansweredIndex = currentIndex === lastIndex && !isReview
+    ? quizQuestions.findIndex((question, index) => !answers[questionAttemptId(question, index)])
+    : -1;
+  const canJumpToUnanswered = unansweredIndex >= 0 && unansweredIndex !== currentIndex;
   const statusLabel = timeUp
     ? "Hết giờ"
-    : allAnswered
-      ? "Hoàn thành"
-      : "Đang thi";
+    : submitted
+      ? "Đã nộp bài"
+      : allAnswered
+        ? "Hoàn thành"
+        : "Đang ôn tập";
   const getMaxAvailable = (topicIds) =>
     topics
       .filter((topic) => topicIds.includes(topic.id))
       .reduce((total, topic) => total + topic.questions.length, 0);
 
-  const handleSaveResult = useCallback(
-    (answersSnapshot) => {
-      if (hasSavedRef.current) return;
-      if (quizQuestions.length === 0) return;
-      const currentAnswers = answersSnapshot ?? answers;
-      const historyItem = {
-        id: Date.now(),
-        timestamp: Date.now(),
-        totalQuestions: quizQuestions.length,
-        ...summarizeQuiz(quizQuestions, currentAnswers),
-        questions: quizQuestions.map((q, index) => ({
-          question: q.question,
-          images: q.images,
-          table: q.table,
-          fields: q.fields,
-          options: q.options,
-          answer: q.answer,
-          additionalAnswers: q.additionalAnswers,
-          suggestedAnswer: q.suggestedAnswer,
-          reference: q.reference,
-          userAnswer: currentAnswers[index] || null,
-        })),
-      };
+  const handleSaveResult = (questions, responses, timestamp) => {
+    if (hasSavedRef.current || !questions.length) return;
+    const historyItem = {
+      id: timestamp,
+      timestamp,
+      totalQuestions: questions.length,
+      ...summarizeQuiz(questions, responses),
+      questions: questions.map((q, index) => ({
+        id: q.id,
+        question: q.question,
+        images: q.images,
+        table: q.table,
+        fields: q.fields,
+        options: q.options,
+        answer: q.answer,
+        additionalAnswers: q.additionalAnswers,
+        suggestedAnswer: q.suggestedAnswer,
+        reference: q.reference,
+        retry: q.retry,
+        userAnswer: responses[questionAttemptId(q, index)] ?? null,
+      })),
+    };
 
-      setHistory((prev) => {
-        const newHistory = [historyItem, ...prev].slice(0, 20); // Keep max 20 records
-        saveHistory(course.historyKey, newHistory);
-        return newHistory;
-      });
-      hasSavedRef.current = true;
-    },
-    [answers, course.historyKey, quizQuestions],
-  );
-
-  useEffect(() => {
-    answersRef.current = answers;
-  }, [answers]);
+    const newHistory = [historyItem, ...history].slice(0, 20);
+    setHistory(newHistory);
+    saveHistory(course.historyKey, newHistory);
+    hasSavedRef.current = true;
+  };
 
   useEffect(() => {
     if (phase !== "quiz" || !quizQuestions.length) {
@@ -629,8 +721,10 @@ function CourseQuiz({ course }) {
       questionCount,
       quizQuestions,
       answers,
-      remainingSeconds,
+      retryEnabled: true,
+      elapsedSeconds,
       timeUp,
+      submitted,
       showReview,
       currentIndex,
       reviewFilter,
@@ -642,35 +736,21 @@ function CourseQuiz({ course }) {
     questionCount,
     quizQuestions,
     answers,
-    remainingSeconds,
+    elapsedSeconds,
     timeUp,
+    submitted,
     showReview,
     currentIndex,
     reviewFilter,
   ]);
 
   useEffect(() => {
-    if (phase !== "quiz") {
-      return undefined;
-    }
-    if (allAnswered) {
-      return undefined;
-    }
-    if (remainingSeconds <= 0) {
-      return undefined;
-    }
+    if (phase !== "quiz" || isReview) return undefined;
     const timer = setInterval(() => {
-      setRemainingSeconds((prev) => {
-        if (prev <= 1) {
-          setTimeUp(true);
-          handleSaveResult(answersRef.current);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setElapsedSeconds((previous) => previous + 1);
     }, 1000);
     return () => clearInterval(timer);
-  }, [phase, remainingSeconds, allAnswered, handleSaveResult]);
+  }, [phase, isReview]);
 
   const handleToggleTopic = (topicId) => {
     setSelectedTopics((prev) => {
@@ -706,50 +786,61 @@ function CourseQuiz({ course }) {
     const questions = buildQuestionSet(
       selectedTopicItems,
       desired,
-      previousOptionOrdersRef.current ?? loadOptionOrders(optionOrderKey),
+      previousOrderRef.current ?? loadQuizOrder(optionOrderKey),
+      getPriorityIds(history[0], topics),
     );
-    setQuizQuestions(questions);
-    setAnswers({});
-    setRemainingSeconds(desired * 60);
+    setQuiz({ quizQuestions: questions, answers: {} });
+    setElapsedSeconds(0);
     setTimeUp(false);
+    setSubmitted(false);
     setShowReview(false);
     setCurrentIndex(0);
     setPhase("quiz");
   };
 
-  const handleSelect = (questionIndex, optionKey) => {
-    if (isReview || phase !== "quiz" || answers[questionIndex]) {
+  const handleSelect = (response, timestamp) => {
+    if (isReview || phase !== "quiz" || !currentQuestion || currentResponse) {
       return;
     }
+    const attemptId = questionAttemptId(currentQuestion, currentIndex);
     const nextAnswers = {
       ...answers,
-      [questionIndex]: optionKey,
+      [attemptId]: response,
     };
-    setAnswers((prev) => ({
-      ...prev,
-      [questionIndex]: optionKey,
-    }));
-    if (Object.keys(nextAnswers).length === quizQuestions.length) {
-      handleSaveResult(nextAnswers);
+    const nextQuestions = needsRetry(currentQuestion, response)
+      ? insertRetry(quizQuestions, currentQuestion, currentIndex, nextAnswers)
+      : quizQuestions;
+    setQuiz({ quizQuestions: nextQuestions, answers: nextAnswers });
+    if (Object.keys(nextAnswers).length === nextQuestions.length) {
+      handleSaveResult(nextQuestions, nextAnswers, timestamp);
     }
+  };
+
+  const handleSubmit = (event) => {
+    if (isReview || !quizQuestions.length) return;
+    const timestamp = Math.round(performance.timeOrigin + event.timeStamp);
+    handleSaveResult(quizQuestions, answers, timestamp);
+    setSubmitted(true);
+    setShowReview(true);
   };
 
   const handleReset = () => {
     if (quizQuestions.length) {
-      const previousOptionOrders = Object.fromEntries(
-        quizQuestions.filter((question) => question.options).map((question) => [
-          question.id,
-          question.options.map((option) => option.originalKey ?? option.key),
-        ]),
-      );
-      previousOptionOrdersRef.current = previousOptionOrders;
-      saveOptionOrders(optionOrderKey, previousOptionOrders);
+      const originalQuestions = quizQuestions.filter((question) => !question.retry);
+      const previousOrder = {
+        questionOrder: originalQuestions.map(questionIdentity),
+        optionOrders: Object.fromEntries(
+          originalQuestions.map((question) => [question.id, getAnswerOrder(question)]),
+        ),
+      };
+      previousOrderRef.current = previousOrder;
+      saveQuizOrder(optionOrderKey, previousOrder);
     }
     setPhase("setup");
-    setQuizQuestions([]);
-    setAnswers({});
-    setRemainingSeconds(0);
+    setQuiz({ quizQuestions: [], answers: {} });
+    setElapsedSeconds(0);
     setTimeUp(false);
+    setSubmitted(false);
     setShowReview(false);
     setCurrentIndex(0);
     setReviewFilter("all");
@@ -776,7 +867,7 @@ function CourseQuiz({ course }) {
   };
 
   const handleNext = () => {
-    setCurrentIndex((prev) => Math.min(prev + 1, lastIndex));
+    setCurrentIndex(canJumpToUnanswered ? unansweredIndex : Math.min(currentIndex + 1, lastIndex));
   };
 
   const handlePrev = () => {
@@ -789,7 +880,7 @@ function CourseQuiz({ course }) {
         <>
           <section className="panel setup">
             <div className="field">
-              <label htmlFor="question-count">Số câu hỏi</label>
+              <label htmlFor="question-count">Số câu ban đầu</label>
               <div className="input-row">
                 <input
                   id="question-count"
@@ -805,6 +896,10 @@ function CourseQuiz({ course }) {
                 />
                 <span className="hint">Tối đa {maxAvailable || 0} câu</span>
               </div>
+              <span className="hint">Câu trả lời sai sẽ xuất hiện lại cho đến khi bạn trả lời đúng.</span>
+              {history.length > 0 && (
+                <span className="hint">Đề mới ưu tiên câu chưa làm hoặc sai ở lần trả lời đầu tiên của bài gần nhất.</span>
+              )}
             </div>
 
             <div className="field">
@@ -937,13 +1032,13 @@ function CourseQuiz({ course }) {
 
           <div className="review-summary">
             <div className="summary-item correct">
-              <span className="summary-label">Số câu đúng</span>
+              <span className="summary-label">Lượt trả lời đúng</span>
               <span className="summary-value">
                 {selectedHistoryItem.correctCount}
               </span>
             </div>
             <div className="summary-item wrong">
-              <span className="summary-label">Số câu sai</span>
+              <span className="summary-label">Lượt trả lời sai</span>
               <span className="summary-value">
                 {selectedHistoryItem.wrongCount}
               </span>
@@ -964,6 +1059,12 @@ function CourseQuiz({ course }) {
               <div className="summary-item">
                 <span className="summary-label">Tự đối chiếu</span>
                 <span className="summary-value">{selectedHistoryItem.ungraded}</span>
+              </div>
+            )}
+            {selectedHistoryItem.retryCount > 0 && (
+              <div className="summary-item">
+                <span className="summary-label">Lượt làm lại</span>
+                <span className="summary-value">{selectedHistoryItem.retryCount}</span>
               </div>
             )}
           </div>
@@ -1008,15 +1109,15 @@ function CourseQuiz({ course }) {
         <section className="quiz">
           <div className="panel quiz-header">
             <div>
-              <p className="meta-label">Thời gian còn lại</p>
-              <p className={`timer ${remainingSeconds <= 60 ? "urgent" : ""}`}>
-                {formatTime(remainingSeconds)}
+              <p className="meta-label">Thời gian làm bài</p>
+              <p className="timer">
+                {formatTime(elapsedSeconds)}
               </p>
             </div>
             <div>
               <p className="meta-label">Tiến độ</p>
               <p className="meta-value">
-                {answeredCount} / {quizQuestions.length}
+                {answeredCount} / {quizQuestions.length} lượt
               </p>
               <p className="meta-sub">
                 Câu {currentIndex + 1} / {quizQuestions.length}
@@ -1026,9 +1127,16 @@ function CourseQuiz({ course }) {
               <p className="meta-label">Chế độ</p>
               <p className="meta-value">{statusLabel}</p>
             </div>
-            <button className="ghost" type="button" onClick={handleReset}>
-              Tạo bài mới
-            </button>
+            <div className="quiz-header-actions">
+              {!isReview && (
+                <button className="primary" type="button" onClick={handleSubmit}>
+                  Nộp bài
+                </button>
+              )}
+              <button className="ghost" type="button" onClick={handleReset}>
+                Tạo bài mới
+              </button>
+            </div>
           </div>
 
           {timeUp && (
@@ -1038,15 +1146,20 @@ function CourseQuiz({ course }) {
           )}
           {allAnswered && !timeUp && (
             <div className="notice success">
-              Hoàn thành bài thi, chúc các bạn thi tốt.
+              Bạn đã hoàn thành bài ôn tập.
+            </div>
+          )}
+          {submitted && (
+            <div className="notice success" role="status">
+              Đã nộp bài. Bạn có thể xem điểm và đáp án trong phần tổng kết.
             </div>
           )}
 
           {currentQuestion && (
             <div className="question-single">
-              <article className="question-card">
+              <article className="question-card" key={questionAttemptId(currentQuestion, currentIndex)}>
                 <div className="question-meta">
-                  <span className="index">Câu {currentIndex + 1}</span>
+                  <span className="index">Câu {currentIndex + 1}{currentQuestion.retry && " · Làm lại"}</span>
                   <span className="topic">
                     {currentQuestion.chapter} / {currentQuestion.topic}
                   </span>
@@ -1060,18 +1173,17 @@ function CourseQuiz({ course }) {
                 </div>
                 {currentQuestion.fields ? (
                   <AnswerFields
-                    key={currentQuestion.id}
                     question={currentQuestion}
-                    response={answers[currentIndex]}
-                    disabled={isReview || Boolean(answers[currentIndex])}
-                    onSubmit={(response) => handleSelect(currentIndex, response)}
+                    response={currentResponse}
+                    disabled={isReview || Boolean(currentResponse)}
+                    onSubmit={handleSelect}
                   />
                 ) : <div className="options">
                   {currentQuestion.options.map((option) => {
-                    const selectedAnswer = answers[currentIndex];
+                    const selectedAnswer = currentResponse;
                     const isChosen = selectedAnswer === option.key;
                     const optionIsCorrect = isCorrectAnswer(currentQuestion, option.key);
-                    const isCorrect = selectedAnswer && optionIsCorrect;
+                    const isCorrect = (selectedAnswer || isReview) && optionIsCorrect;
                     const isWrong = isChosen && currentQuestion.answer && !optionIsCorrect;
                     return (
                       <button
@@ -1080,7 +1192,7 @@ function CourseQuiz({ course }) {
                         className={`option ${isChosen ? "picked" : ""} ${
                           isCorrect ? "correct" : ""
                         } ${isWrong ? "wrong" : ""}`}
-                        onClick={() => handleSelect(currentIndex, option.key)}
+                        onClick={() => handleSelect(option.key, Date.now())}
                         disabled={isReview || Boolean(selectedAnswer)}
                       >
                         <span className="opt-key">
@@ -1101,15 +1213,18 @@ function CourseQuiz({ course }) {
                     );
                   })}
                 </div>}
-                {(answers[currentIndex] || isReview) && !currentQuestion.answer && (
+                {!isReview && needsRetry(currentQuestion, currentResponse) && (
+                  <p className="question-note" role="status">Câu này sẽ xuất hiện lại ở một vị trí ngẫu nhiên trong phần còn lại.</p>
+                )}
+                {(currentResponse || isReview) && !currentQuestion.answer && (
                   <p className="question-note">Tự đối chiếu{currentQuestion.reference && !(currentQuestion.type === "matching" && !currentQuestion.choices) ? ` – ${currentQuestion.reference}` : ""}. Câu này không tính điểm.</p>
                 )}
-                {(answers[currentIndex] || isReview) && currentQuestion.fields && currentQuestion.answer && (
+                {(currentResponse || isReview) && currentQuestion.fields && currentQuestion.answer && (
                   <p className="correct-answer answer-key">Đáp án {formatCorrectAnswers(currentQuestion)}</p>
                 )}
-                {(answers[currentIndex] || (isReview && currentQuestion.suggestedAnswer)) &&
+                {(currentResponse || (isReview && currentQuestion.suggestedAnswer)) &&
                   (currentQuestion.explanation || currentQuestion.suggestedAnswer) && (
-                    <details key={currentQuestion.id} className="explain" open>
+                    <details className="explain" open>
                       <summary>
                         {currentQuestion.suggestedAnswer ? "Đáp án gợi ý" : "Giải thích"}
                       </summary>
@@ -1134,21 +1249,20 @@ function CourseQuiz({ course }) {
                   className="ghost"
                   type="button"
                   onClick={handleNext}
-                  disabled={currentIndex === lastIndex}
+                  disabled={currentIndex === lastIndex && !canJumpToUnanswered}
                 >
-                  Câu tiếp theo
+                  {canJumpToUnanswered ? "Tới câu chưa trả lời" : "Câu tiếp theo"}
                 </button>
               </div>
             </div>
           )}
 
-          {currentIndex === lastIndex && (
+          {isReview && (
             <div className="quiz-actions">
               <button
                 className="primary"
                 type="button"
                 onClick={() => setShowReview((prev) => !prev)}
-                disabled={!answeredCount}
               >
                 {showReview ? "Ẩn tổng kết" : "Xem tổng kết"}
               </button>
@@ -1159,16 +1273,16 @@ function CourseQuiz({ course }) {
             <section className="panel review">
               <h2>Tổng kết bài làm</h2>
               {(() => {
-                const { correctCount, wrongCount, unanswered, ungraded, score } =
+                const { correctCount, wrongCount, unanswered, ungraded, retryCount, score } =
                   summarizeQuiz(quizQuestions, answers);
                 return (
                   <div className="review-summary">
                     <div className="summary-item correct">
-                      <span className="summary-label">Số câu đúng</span>
+                      <span className="summary-label">Lượt trả lời đúng</span>
                       <span className="summary-value">{correctCount}</span>
                     </div>
                     <div className="summary-item wrong">
-                      <span className="summary-label">Số câu sai</span>
+                      <span className="summary-label">Lượt trả lời sai</span>
                       <span className="summary-value">{wrongCount}</span>
                     </div>
                     <div className="summary-item">
@@ -1185,6 +1299,12 @@ function CourseQuiz({ course }) {
                       <div className="summary-item">
                         <span className="summary-label">Tự đối chiếu</span>
                         <span className="summary-value">{ungraded}</span>
+                      </div>
+                    )}
+                    {retryCount > 0 && (
+                      <div className="summary-item">
+                        <span className="summary-label">Lượt làm lại</span>
+                        <span className="summary-value">{retryCount}</span>
                       </div>
                     )}
                   </div>
@@ -1216,10 +1336,10 @@ function CourseQuiz({ course }) {
               <div className="review-grid">
                 {quizQuestions.map((item, index) => (
                   <ReviewQuestion
-                    key={item.id}
+                    key={questionAttemptId(item, index)}
                     question={item}
                     index={index}
-                    response={answers[index]}
+                    response={answers[questionAttemptId(item, index)]}
                     filter={reviewFilter}
                   />
                 ))}
